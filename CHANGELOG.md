@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.87.2](https://github.com/betagouv/api-subventions-asso/compare/v0.87.1...v0.87.2) (2026-12-01)
+
+
+### Features
+
+* **api:** add hasBoth method to association identifier class ([df7a48c](https://github.com/betagouv/api-subventions-asso/commit/df7a48ccb05ab0f453866a89fd4a671283508b1f))
+
+
+### Bug Fixes
+
+* **api:** only return one identifier in getOneAssociationIdentifier ([2cfdca6](https://github.com/betagouv/api-subventions-asso/commit/2cfdca671f756a7b056fa80ab7ee85166532f359))
+
 ## [0.87.1](https://github.com/betagouv/api-subventions-asso/compare/v0.87.0...v0.87.1) (2026-11-10)
 
 
