@@ -56,4 +56,8 @@ export default class AssociationIdentifier {
         }
         return null;
     }
+
+    hasBoth() {
+        return this.rna && this.siren;
+    }
 }
