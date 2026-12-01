@@ -4,106 +4,105 @@ All notable changes to this project will be documented in this file. See [commit
 
 ## [0.88.0](https://github.com/betagouv/api-subventions-asso/compare/v0.87.1...v0.88.0) (2026-12-01)
 
-
 ### Features
 
-* **api:** [#4102](https://github.com/betagouv/api-subventions-asso/issues/4102) export anonymized api logs to posthog ([#4114](https://github.com/betagouv/api-subventions-asso/issues/4114)) ([f6fea70](https://github.com/betagouv/api-subventions-asso/commit/f6fea708ab150f58392d77ea5f456ea397d572e3))
-
+- **api:** [#4102](https://github.com/betagouv/api-subventions-asso/issues/4102) export anonymized api logs to posthog ([#4114](https://github.com/betagouv/api-subventions-asso/issues/4114)) ([f6fea70](https://github.com/betagouv/api-subventions-asso/commit/f6fea708ab150f58392d77ea5f456ea397d572e3))
 
 ### Bug Fixes
 
-* **api:** rename name to names ([abd7f6b](https://github.com/betagouv/api-subventions-asso/commit/abd7f6b105d6921ac405154489b0e01ec296db06))
-* **api:** uncomment osiris requests collection indexes ([a796315](https://github.com/betagouv/api-subventions-asso/commit/a796315f25951ec67af40e2edd33f178e6544916))
+- **api:** rename name to names ([abd7f6b](https://github.com/betagouv/api-subventions-asso/commit/abd7f6b105d6921ac405154489b0e01ec296db06))
+- **api:** uncomment osiris requests collection indexes ([a796315](https://github.com/betagouv/api-subventions-asso/commit/a796315f25951ec67af40e2edd33f178e6544916))
+
+## [0.87.2](https://github.com/betagouv/api-subventions-asso/compare/v0.87.1...v0.87.2) (2026-12-01)
+
+### Features
+
+- **api:** add hasBoth method to association identifier class ([df7a48c](https://github.com/betagouv/api-subventions-asso/commit/df7a48ccb05ab0f453866a89fd4a671283508b1f))
+
+### Bug Fixes
+
+- **api:** only return one identifier in getOneAssociationIdentifier ([2cfdca6](https://github.com/betagouv/api-subventions-asso/commit/2cfdca671f756a7b056fa80ab7ee85166532f359))
 
 ## [0.87.1](https://github.com/betagouv/api-subventions-asso/compare/v0.87.0...v0.87.1) (2026-11-10)
 
-
 ### Features
 
-* **api:** [#4072](https://github.com/betagouv/api-subventions-asso/issues/4072) connection to chorus omogen ([#4094](https://github.com/betagouv/api-subventions-asso/issues/4094)) ([30ca39e](https://github.com/betagouv/api-subventions-asso/commit/30ca39e4a88aafff1599fb6394d8a9922b34d05a))
-* **api:** [#4092](https://github.com/betagouv/api-subventions-asso/issues/4092) move usecase inside association-search entity getter ([#4100](https://github.com/betagouv/api-subventions-asso/issues/4100)) ([beb4bf2](https://github.com/betagouv/api-subventions-asso/commit/beb4bf2f190ff54868f01a28bdc822b78565e3ef))
-
+- **api:** [#4072](https://github.com/betagouv/api-subventions-asso/issues/4072) connection to chorus omogen ([#4094](https://github.com/betagouv/api-subventions-asso/issues/4094)) ([30ca39e](https://github.com/betagouv/api-subventions-asso/commit/30ca39e4a88aafff1599fb6394d8a9922b34d05a))
+- **api:** [#4092](https://github.com/betagouv/api-subventions-asso/issues/4092) move usecase inside association-search entity getter ([#4100](https://github.com/betagouv/api-subventions-asso/issues/4100)) ([beb4bf2](https://github.com/betagouv/api-subventions-asso/commit/beb4bf2f190ff54868f01a28bdc822b78565e3ef))
 
 ### Bug Fixes
 
-* **api:** [#0000](https://github.com/betagouv/api-subventions-asso/issues/0000) hotfix - convert exercise cli arg into number ([#4095](https://github.com/betagouv/api-subventions-asso/issues/4095)) ([5050b4f](https://github.com/betagouv/api-subventions-asso/commit/5050b4f2f15b65f88f59c1adfa2061a5aa254c5d))
-* **front, api:** [#4048](https://github.com/betagouv/api-subventions-asso/issues/4048) fix search history ([#4107](https://github.com/betagouv/api-subventions-asso/issues/4107)) ([16c7446](https://github.com/betagouv/api-subventions-asso/commit/16c7446f3136b223dc41e3cfa53c471be9f7a506))
-* **front:** [#4110](https://github.com/betagouv/api-subventions-asso/issues/4110) v0.87 fixes ([#4111](https://github.com/betagouv/api-subventions-asso/issues/4111)) ([7af935a](https://github.com/betagouv/api-subventions-asso/commit/7af935acf324f2ea5d791f28e98427dac8b7d6d3)), closes [#4098](https://github.com/betagouv/api-subventions-asso/issues/4098) [#4101](https://github.com/betagouv/api-subventions-asso/issues/4101)
-* **front:** form user using autocomplete ([7ec429f](https://github.com/betagouv/api-subventions-asso/commit/7ec429f865a7428aa339f1acf1a648d650dd6503))
+- **api:** [#0000](https://github.com/betagouv/api-subventions-asso/issues/0000) hotfix - convert exercise cli arg into number ([#4095](https://github.com/betagouv/api-subventions-asso/issues/4095)) ([5050b4f](https://github.com/betagouv/api-subventions-asso/commit/5050b4f2f15b65f88f59c1adfa2061a5aa254c5d))
+- **front, api:** [#4048](https://github.com/betagouv/api-subventions-asso/issues/4048) fix search history ([#4107](https://github.com/betagouv/api-subventions-asso/issues/4107)) ([16c7446](https://github.com/betagouv/api-subventions-asso/commit/16c7446f3136b223dc41e3cfa53c471be9f7a506))
+- **front:** [#4110](https://github.com/betagouv/api-subventions-asso/issues/4110) v0.87 fixes ([#4111](https://github.com/betagouv/api-subventions-asso/issues/4111)) ([7af935a](https://github.com/betagouv/api-subventions-asso/commit/7af935acf324f2ea5d791f28e98427dac8b7d6d3)), closes [#4098](https://github.com/betagouv/api-subventions-asso/issues/4098) [#4101](https://github.com/betagouv/api-subventions-asso/issues/4101)
+- **front:** form user using autocomplete ([7ec429f](https://github.com/betagouv/api-subventions-asso/commit/7ec429f865a7428aa339f1acf1a648d650dd6503))
 
 ## [0.87.0](https://github.com/betagouv/api-subventions-asso/compare/v0.86.2...v0.87.0) (2026-10-28)
 
 ## [0.86.2](https://github.com/betagouv/api-subventions-asso/compare/v0.86.1...v0.86.2) (2026-10-28)
 
-
 ### Features
 
-* **api,dto:** [#4071](https://github.com/betagouv/api-subventions-asso/issues/4071) add admin user signup stats endpoint ([#4077](https://github.com/betagouv/api-subventions-asso/issues/4077)) ([4fd60ad](https://github.com/betagouv/api-subventions-asso/commit/4fd60ad547672fd4a6dc6135df64c1dc71ec782a))
-* **api:** [#4029](https://github.com/betagouv/api-subventions-asso/issues/4029) upsert rna documents after first import ([#4034](https://github.com/betagouv/api-subventions-asso/issues/4034)) ([e64bab1](https://github.com/betagouv/api-subventions-asso/commit/e64bab191a7a2295019bddbee87fc793d8c33f44))
-* **api:** [#4047](https://github.com/betagouv/api-subventions-asso/issues/4047) enhance test-cron file ([#4063](https://github.com/betagouv/api-subventions-asso/issues/4063)) ([3b8e13f](https://github.com/betagouv/api-subventions-asso/commit/3b8e13f0af68bca2416b2c991aaaa52fd6d9b33a))
-* **api:** [#4061](https://github.com/betagouv/api-subventions-asso/issues/4061) add sirene name in search ([#4065](https://github.com/betagouv/api-subventions-asso/issues/4065)) ([4ca91ae](https://github.com/betagouv/api-subventions-asso/commit/4ca91ae69a2e551d11adb20084ecb14314ad6b22)), closes [#4062](https://github.com/betagouv/api-subventions-asso/issues/4062) [#4066](https://github.com/betagouv/api-subventions-asso/issues/4066)
-* **api:** [#4064](https://github.com/betagouv/api-subventions-asso/issues/4064) use association-search to determine id belongs to asso ([#4091](https://github.com/betagouv/api-subventions-asso/issues/4091)) ([95f8a97](https://github.com/betagouv/api-subventions-asso/commit/95f8a97cd7bb59ff644e6775a27f935694ad6f34))
-* **front:** [#4043](https://github.com/betagouv/api-subventions-asso/issues/4043) add custom spellchecking to search inputs ([#4074](https://github.com/betagouv/api-subventions-asso/issues/4074)) ([9d82f25](https://github.com/betagouv/api-subventions-asso/commit/9d82f251fbb47be28c3c10ecbfe76f64833e6798)), closes [#4068](https://github.com/betagouv/api-subventions-asso/issues/4068)
-* **front:** [#4044](https://github.com/betagouv/api-subventions-asso/issues/4044) search results layout ([#4059](https://github.com/betagouv/api-subventions-asso/issues/4059)) ([4822d57](https://github.com/betagouv/api-subventions-asso/commit/4822d574441ba2ddf539ee5e4da5f9c3432d69c5))
-* **front:** [#4050](https://github.com/betagouv/api-subventions-asso/issues/4050) search history layout ([#4058](https://github.com/betagouv/api-subventions-asso/issues/4058)) ([9a9fef2](https://github.com/betagouv/api-subventions-asso/commit/9a9fef2e0ab2669da8c2261745c6c83d3ee6acdf))
-* **front:** [#4051](https://github.com/betagouv/api-subventions-asso/issues/4051) advanced search ([#4057](https://github.com/betagouv/api-subventions-asso/issues/4057)) ([aa0cbee](https://github.com/betagouv/api-subventions-asso/commit/aa0cbee2836870d1b2b746ec86cecfdb613e50c8))
-* **front:** [#4070](https://github.com/betagouv/api-subventions-asso/issues/4070) add posthog connection ([#4075](https://github.com/betagouv/api-subventions-asso/issues/4075)) ([93646ef](https://github.com/betagouv/api-subventions-asso/commit/93646ef6b5c9a5161047214074b6bfb507a6597b))
-
+- **api,dto:** [#4071](https://github.com/betagouv/api-subventions-asso/issues/4071) add admin user signup stats endpoint ([#4077](https://github.com/betagouv/api-subventions-asso/issues/4077)) ([4fd60ad](https://github.com/betagouv/api-subventions-asso/commit/4fd60ad547672fd4a6dc6135df64c1dc71ec782a))
+- **api:** [#4029](https://github.com/betagouv/api-subventions-asso/issues/4029) upsert rna documents after first import ([#4034](https://github.com/betagouv/api-subventions-asso/issues/4034)) ([e64bab1](https://github.com/betagouv/api-subventions-asso/commit/e64bab191a7a2295019bddbee87fc793d8c33f44))
+- **api:** [#4047](https://github.com/betagouv/api-subventions-asso/issues/4047) enhance test-cron file ([#4063](https://github.com/betagouv/api-subventions-asso/issues/4063)) ([3b8e13f](https://github.com/betagouv/api-subventions-asso/commit/3b8e13f0af68bca2416b2c991aaaa52fd6d9b33a))
+- **api:** [#4061](https://github.com/betagouv/api-subventions-asso/issues/4061) add sirene name in search ([#4065](https://github.com/betagouv/api-subventions-asso/issues/4065)) ([4ca91ae](https://github.com/betagouv/api-subventions-asso/commit/4ca91ae69a2e551d11adb20084ecb14314ad6b22)), closes [#4062](https://github.com/betagouv/api-subventions-asso/issues/4062) [#4066](https://github.com/betagouv/api-subventions-asso/issues/4066)
+- **api:** [#4064](https://github.com/betagouv/api-subventions-asso/issues/4064) use association-search to determine id belongs to asso ([#4091](https://github.com/betagouv/api-subventions-asso/issues/4091)) ([95f8a97](https://github.com/betagouv/api-subventions-asso/commit/95f8a97cd7bb59ff644e6775a27f935694ad6f34))
+- **front:** [#4043](https://github.com/betagouv/api-subventions-asso/issues/4043) add custom spellchecking to search inputs ([#4074](https://github.com/betagouv/api-subventions-asso/issues/4074)) ([9d82f25](https://github.com/betagouv/api-subventions-asso/commit/9d82f251fbb47be28c3c10ecbfe76f64833e6798)), closes [#4068](https://github.com/betagouv/api-subventions-asso/issues/4068)
+- **front:** [#4044](https://github.com/betagouv/api-subventions-asso/issues/4044) search results layout ([#4059](https://github.com/betagouv/api-subventions-asso/issues/4059)) ([4822d57](https://github.com/betagouv/api-subventions-asso/commit/4822d574441ba2ddf539ee5e4da5f9c3432d69c5))
+- **front:** [#4050](https://github.com/betagouv/api-subventions-asso/issues/4050) search history layout ([#4058](https://github.com/betagouv/api-subventions-asso/issues/4058)) ([9a9fef2](https://github.com/betagouv/api-subventions-asso/commit/9a9fef2e0ab2669da8c2261745c6c83d3ee6acdf))
+- **front:** [#4051](https://github.com/betagouv/api-subventions-asso/issues/4051) advanced search ([#4057](https://github.com/betagouv/api-subventions-asso/issues/4057)) ([aa0cbee](https://github.com/betagouv/api-subventions-asso/commit/aa0cbee2836870d1b2b746ec86cecfdb613e50c8))
+- **front:** [#4070](https://github.com/betagouv/api-subventions-asso/issues/4070) add posthog connection ([#4075](https://github.com/betagouv/api-subventions-asso/issues/4075)) ([93646ef](https://github.com/betagouv/api-subventions-asso/commit/93646ef6b5c9a5161047214074b6bfb507a6597b))
 
 ### Bug Fixes
 
-* **api,front:** [#4078](https://github.com/betagouv/api-subventions-asso/issues/4078) finalize association search with sorting pagination and name-only option ([#4087](https://github.com/betagouv/api-subventions-asso/issues/4087)) ([0ab9909](https://github.com/betagouv/api-subventions-asso/commit/0ab9909f3894ae2982e7dc16ea295c3f33b7b429))
-* **api:** [#0000](https://github.com/betagouv/api-subventions-asso/issues/0000) debug scdl deposit cron ([#4073](https://github.com/betagouv/api-subventions-asso/issues/4073)) ([18ea5cd](https://github.com/betagouv/api-subventions-asso/commit/18ea5cd77ff5f46c27f7e7dfb696e8a03b92b41b))
-* **api:** handle wrong rna in sirene unite legale entity ([a00515d](https://github.com/betagouv/api-subventions-asso/commit/a00515da55abbe0a950b2dcd6a66d99b0dea19b8))
-* **api:** lower case of input split words ([71b0f36](https://github.com/betagouv/api-subventions-asso/commit/71b0f366f3dd6676ffb74df7973bb9d514b6fab1))
-* force node 22.23.4 after CERTFR-2026-CTI-008 ([90c0d29](https://github.com/betagouv/api-subventions-asso/commit/90c0d29b74897716931c22836132b7bcb14f2754))
-* force node 22.23.4 after CERTFR-2026-CTI-008 ([932ffec](https://github.com/betagouv/api-subventions-asso/commit/932ffec24b7ffe5eb38d703a09aa3acde8db75f6))
-* **front:** [#4050](https://github.com/betagouv/api-subventions-asso/issues/4050) fix row-gap of association-tags and nbResultLabel derived syntax ([5d7b843](https://github.com/betagouv/api-subventions-asso/commit/5d7b84334d7c9b435ec1fb881820bc6ba0daa6a0))
-* **front:** [#4051](https://github.com/betagouv/api-subventions-asso/issues/4051) add spellcheck ([19d71e5](https://github.com/betagouv/api-subventions-asso/commit/19d71e5079b7d6d9d75f9d67dafe11b83caa7739))
-* **front:** [#4067](https://github.com/betagouv/api-subventions-asso/issues/4067) ensure page access on direct url access ([#4079](https://github.com/betagouv/api-subventions-asso/issues/4079)) ([783ab3a](https://github.com/betagouv/api-subventions-asso/commit/783ab3af1a806252662f53d36419ae0324c0712b))
-* only define package manager using packageManager option ([a1b5c83](https://github.com/betagouv/api-subventions-asso/commit/a1b5c83d4206e5dbbdf4a3df8b2267f439275c5b))
+- **api,front:** [#4078](https://github.com/betagouv/api-subventions-asso/issues/4078) finalize association search with sorting pagination and name-only option ([#4087](https://github.com/betagouv/api-subventions-asso/issues/4087)) ([0ab9909](https://github.com/betagouv/api-subventions-asso/commit/0ab9909f3894ae2982e7dc16ea295c3f33b7b429))
+- **api:** [#0000](https://github.com/betagouv/api-subventions-asso/issues/0000) debug scdl deposit cron ([#4073](https://github.com/betagouv/api-subventions-asso/issues/4073)) ([18ea5cd](https://github.com/betagouv/api-subventions-asso/commit/18ea5cd77ff5f46c27f7e7dfb696e8a03b92b41b))
+- **api:** handle wrong rna in sirene unite legale entity ([a00515d](https://github.com/betagouv/api-subventions-asso/commit/a00515da55abbe0a950b2dcd6a66d99b0dea19b8))
+- **api:** lower case of input split words ([71b0f36](https://github.com/betagouv/api-subventions-asso/commit/71b0f366f3dd6676ffb74df7973bb9d514b6fab1))
+- force node 22.23.4 after CERTFR-2026-CTI-008 ([90c0d29](https://github.com/betagouv/api-subventions-asso/commit/90c0d29b74897716931c22836132b7bcb14f2754))
+- force node 22.23.4 after CERTFR-2026-CTI-008 ([932ffec](https://github.com/betagouv/api-subventions-asso/commit/932ffec24b7ffe5eb38d703a09aa3acde8db75f6))
+- **front:** [#4050](https://github.com/betagouv/api-subventions-asso/issues/4050) fix row-gap of association-tags and nbResultLabel derived syntax ([5d7b843](https://github.com/betagouv/api-subventions-asso/commit/5d7b84334d7c9b435ec1fb881820bc6ba0daa6a0))
+- **front:** [#4051](https://github.com/betagouv/api-subventions-asso/issues/4051) add spellcheck ([19d71e5](https://github.com/betagouv/api-subventions-asso/commit/19d71e5079b7d6d9d75f9d67dafe11b83caa7739))
+- **front:** [#4067](https://github.com/betagouv/api-subventions-asso/issues/4067) ensure page access on direct url access ([#4079](https://github.com/betagouv/api-subventions-asso/issues/4079)) ([783ab3a](https://github.com/betagouv/api-subventions-asso/commit/783ab3af1a806252662f53d36419ae0324c0712b))
+- only define package manager using packageManager option ([a1b5c83](https://github.com/betagouv/api-subventions-asso/commit/a1b5c83d4206e5dbbdf4a3df8b2267f439275c5b))
 
 ## [0.86.1](https://github.com/betagouv/api-subventions-asso/compare/v0.86.0...v0.86.1) (2026-09-03)
 
-
 ### Bug Fixes
 
-* **api, front, dto:** [#4032](https://github.com/betagouv/api-subventions-asso/issues/4032) api asso dto changes on ribs and contacts ([#4033](https://github.com/betagouv/api-subventions-asso/issues/4033)) ([797bdaa](https://github.com/betagouv/api-subventions-asso/commit/797bdaadc6b56dcd57e8f035e8ae15b6e81eee33))
+- **api, front, dto:** [#4032](https://github.com/betagouv/api-subventions-asso/issues/4032) api asso dto changes on ribs and contacts ([#4033](https://github.com/betagouv/api-subventions-asso/issues/4033)) ([797bdaa](https://github.com/betagouv/api-subventions-asso/commit/797bdaadc6b56dcd57e8f035e8ae15b6e81eee33))
 
 ## [0.86.0](https://github.com/betagouv/api-subventions-asso/compare/v0.86.0-0...v0.86.0) (2026-09-02)
 
-
 ### Features
 
-* **api:** make rna and sirene estab cron available from script ([5abd488](https://github.com/betagouv/api-subventions-asso/commit/5abd48841cfb25f3202ea0daebafddf03d079c75))
-
+- **api:** make rna and sirene estab cron available from script ([5abd488](https://github.com/betagouv/api-subventions-asso/commit/5abd48841cfb25f3202ea0daebafddf03d079c75))
 
 ### Bug Fixes
 
-* **front:** bodacc display ([66ae754](https://github.com/betagouv/api-subventions-asso/commit/66ae754ac8a375aa4423b1583c0356ab523ac98c))
+- **front:** bodacc display ([66ae754](https://github.com/betagouv/api-subventions-asso/commit/66ae754ac8a375aa4423b1583c0356ab523ac98c))
 
 ## [0.86.0-0](https://github.com/betagouv/api-subventions-asso/compare/v0.85.1...v0.86.0-0) (2026-09-01)
 
-
 ### Features
 
-* **api:** [#3977](https://github.com/betagouv/api-subventions-asso/issues/3977) migrate mattermost notifications to tchap ([#4018](https://github.com/betagouv/api-subventions-asso/issues/4018)) ([a783340](https://github.com/betagouv/api-subventions-asso/commit/a7833408b8213e386ef8724c47d229896b187a06))
-* **api:** [#3984](https://github.com/betagouv/api-subventions-asso/issues/3984) import rna waldec parquet file ([#4000](https://github.com/betagouv/api-subventions-asso/issues/4000)) ([6d5f569](https://github.com/betagouv/api-subventions-asso/commit/6d5f569f727a275a4bdf4708914c178a5ed47e90))
-* **api:** [#3985](https://github.com/betagouv/api-subventions-asso/issues/3985) rna import automation ([#4005](https://github.com/betagouv/api-subventions-asso/issues/4005)) ([ca4f16f](https://github.com/betagouv/api-subventions-asso/commit/ca4f16f3b4b2efbf71b42a97284fa4d14cf8d7e1))
-* **api:** [#3986](https://github.com/betagouv/api-subventions-asso/issues/3986) integrate sirene-etablissements ([#3995](https://github.com/betagouv/api-subventions-asso/issues/3995)) ([197be13](https://github.com/betagouv/api-subventions-asso/commit/197be137f7e83b3e3ca42a0cbf76821184c39684))
-* **api:** [#3987](https://github.com/betagouv/api-subventions-asso/issues/3987) automatize sirene-establishment import with sirene-stock cron ([#4006](https://github.com/betagouv/api-subventions-asso/issues/4006)) ([87b44da](https://github.com/betagouv/api-subventions-asso/commit/87b44daad5c0bbbc7361125e4b11102442612b8e))
-* **api:** [#4009](https://github.com/betagouv/api-subventions-asso/issues/4009) use rna and sirene collections before api asso ([#4021](https://github.com/betagouv/api-subventions-asso/issues/4021)) ([bbdd5f7](https://github.com/betagouv/api-subventions-asso/commit/bbdd5f74acc66bbc729f739d0212fe07b344004f))
+- **api:** [#3977](https://github.com/betagouv/api-subventions-asso/issues/3977) migrate mattermost notifications to tchap ([#4018](https://github.com/betagouv/api-subventions-asso/issues/4018)) ([a783340](https://github.com/betagouv/api-subventions-asso/commit/a7833408b8213e386ef8724c47d229896b187a06))
+- **api:** [#3984](https://github.com/betagouv/api-subventions-asso/issues/3984) import rna waldec parquet file ([#4000](https://github.com/betagouv/api-subventions-asso/issues/4000)) ([6d5f569](https://github.com/betagouv/api-subventions-asso/commit/6d5f569f727a275a4bdf4708914c178a5ed47e90))
+- **api:** [#3985](https://github.com/betagouv/api-subventions-asso/issues/3985) rna import automation ([#4005](https://github.com/betagouv/api-subventions-asso/issues/4005)) ([ca4f16f](https://github.com/betagouv/api-subventions-asso/commit/ca4f16f3b4b2efbf71b42a97284fa4d14cf8d7e1))
+- **api:** [#3986](https://github.com/betagouv/api-subventions-asso/issues/3986) integrate sirene-etablissements ([#3995](https://github.com/betagouv/api-subventions-asso/issues/3995)) ([197be13](https://github.com/betagouv/api-subventions-asso/commit/197be137f7e83b3e3ca42a0cbf76821184c39684))
+- **api:** [#3987](https://github.com/betagouv/api-subventions-asso/issues/3987) automatize sirene-establishment import with sirene-stock cron ([#4006](https://github.com/betagouv/api-subventions-asso/issues/4006)) ([87b44da](https://github.com/betagouv/api-subventions-asso/commit/87b44daad5c0bbbc7361125e4b11102442612b8e))
+- **api:** [#4009](https://github.com/betagouv/api-subventions-asso/issues/4009) use rna and sirene collections before api asso ([#4021](https://github.com/betagouv/api-subventions-asso/issues/4021)) ([bbdd5f7](https://github.com/betagouv/api-subventions-asso/commit/bbdd5f74acc66bbc729f739d0212fe07b344004f))
 
 ## [0.85.1](https://github.com/betagouv/api-subventions-asso/compare/v0.84.12...v0.85.1) (2026-07-15)
 
 ## [0.84.12](https://github.com/betagouv/api-subventions-asso/compare/v0.85.0...v0.84.12) (2026-07-15)
 
-
 ### Bug Fixes
 
-* **api, front:** [#3996](https://github.com/betagouv/api-subventions-asso/issues/3996)  fixes for v0.85.0 ([#3997](https://github.com/betagouv/api-subventions-asso/issues/3997)) ([87c894a](https://github.com/betagouv/api-subventions-asso/commit/87c894a983c73ba3f9b1b1708f886048936b4561))
-* **api:** [#0000](https://github.com/betagouv/api-subventions-asso/issues/0000) fix getDocuments in api-asso adapter ([bdb0eeb](https://github.com/betagouv/api-subventions-asso/commit/bdb0eeb868b7eda7cdc72fd10ca7afc1febb9dce))
-* **api:** [#0000](https://github.com/betagouv/api-subventions-asso/issues/0000) update api-asso establishments and documents contract ([#3989](https://github.com/betagouv/api-subventions-asso/issues/3989)) ([f29e5cc](https://github.com/betagouv/api-subventions-asso/commit/f29e5cc2ac1325f8a7b72eb57fb5c4fe3b8a1730))
+- **api, front:** [#3996](https://github.com/betagouv/api-subventions-asso/issues/3996) fixes for v0.85.0 ([#3997](https://github.com/betagouv/api-subventions-asso/issues/3997)) ([87c894a](https://github.com/betagouv/api-subventions-asso/commit/87c894a983c73ba3f9b1b1708f886048936b4561))
+- **api:** [#0000](https://github.com/betagouv/api-subventions-asso/issues/0000) fix getDocuments in api-asso adapter ([bdb0eeb](https://github.com/betagouv/api-subventions-asso/commit/bdb0eeb868b7eda7cdc72fd10ca7afc1febb9dce))
+- **api:** [#0000](https://github.com/betagouv/api-subventions-asso/issues/0000) update api-asso establishments and documents contract ([#3989](https://github.com/betagouv/api-subventions-asso/issues/3989)) ([f29e5cc](https://github.com/betagouv/api-subventions-asso/commit/f29e5cc2ac1325f8a7b72eb57fb5c4fe3b8a1730))
 
 ## [0.84.12](https://github.com/betagouv/api-subventions-asso/compare/v0.85.0...v0.84.12) (2026-07-07)
 

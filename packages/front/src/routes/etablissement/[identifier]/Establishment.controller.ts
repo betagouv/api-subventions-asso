@@ -19,19 +19,16 @@ export class EstablishmentController {
 
         const rnaSirenMatches = await rnaSirenService.getAssociatedIdentifier(siren);
 
-        let identifierToUse = siren;
         let identifiers: RnaSirenResponseDto[];
         if (!rnaSirenMatches) {
             identifiers = [{ siren, rna: null }];
         } else {
             identifiers = rnaSirenMatches;
-            // we value rna more than siren to retrieve informations
-            identifierToUse = identifiers[0].rna;
         }
 
         currentIdentifiers.set(identifiers);
 
-        const associationPromise = associationService.getAssociation(identifierToUse).then(asso => {
+        const associationPromise = associationService.getAssociation(siren).then(asso => {
             currentAssociation.set(asso);
             return asso;
         });
