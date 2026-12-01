@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.88.0](https://github.com/betagouv/api-subventions-asso/compare/v0.87.1...v0.88.0) (2026-12-01)
+
+
+### Features
+
+* **api:** [#4102](https://github.com/betagouv/api-subventions-asso/issues/4102) export anonymized api logs to posthog ([#4114](https://github.com/betagouv/api-subventions-asso/issues/4114)) ([f6fea70](https://github.com/betagouv/api-subventions-asso/commit/f6fea708ab150f58392d77ea5f456ea397d572e3))
+
+
+### Bug Fixes
+
+* **api:** rename name to names ([abd7f6b](https://github.com/betagouv/api-subventions-asso/commit/abd7f6b105d6921ac405154489b0e01ec296db06))
+* **api:** uncomment osiris requests collection indexes ([a796315](https://github.com/betagouv/api-subventions-asso/commit/a796315f25951ec67af40e2edd33f178e6544916))
+
 ## [0.87.1](https://github.com/betagouv/api-subventions-asso/compare/v0.87.0...v0.87.1) (2026-11-10)
 
 
