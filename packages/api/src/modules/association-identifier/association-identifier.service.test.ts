@@ -96,7 +96,7 @@ describe("AssociationIdentifierService", () => {
                 const expected = [
                     AssociationIdentifier.fromSirenAndRna(
                         UNITE_LEGALE_ENTITY.siren,
-                        UNITE_LEGALE_ENTITY.identifiantAssociationUniteLegale,
+                        UNITE_LEGALE_ENTITY.identifiantAssociationUniteLegale!,
                     ),
                 ]; // filterDuplicates mock
                 const actual = await associationIdentifierService.getAssociationIdentifiers(SIREN.value);

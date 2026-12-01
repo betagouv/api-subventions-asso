@@ -1,4 +1,4 @@
-import { MultipleAssociationsError, NotAssociationError } from "core";
+import { NotAssociationError } from "core";
 import AssociationIdentifier from "../../identifier-objects/AssociationIdentifier";
 import Rna from "../../identifier-objects/Rna";
 import Siren from "../../identifier-objects/Siren";
@@ -78,9 +78,11 @@ export class AssociationIdentifierService {
 
     async getOneAssociationIdentifier(id: string): Promise<AssociationIdentifier> {
         const identifiers = await this.getAssociationIdentifiers(id);
-
         if (identifiers.length > 1) {
-            throw new MultipleAssociationsError();
+            // we don't know how to choose between duplicates, so we take the first
+            const withBoth = identifiers.filter(assoIdentifier => assoIdentifier.hasBoth())[0];
+            if (withBoth) return withBoth;
+            return identifiers[0];
         } else if (identifiers.length === 0) {
             throw new NotAssociationError();
         }

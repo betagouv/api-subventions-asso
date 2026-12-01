@@ -58,6 +58,6 @@ export default class AssociationIdentifier {
     }
 
     hasBoth() {
-        return this.rna && this.siren;
+        return Boolean(this.rna && this.siren);
     }
 }
