@@ -1,4 +1,4 @@
-import { MultipleAssociationsError, NotAssociationError } from "core";
+import { NotAssociationError } from "core";
 import AsyncUseCase from "../../@types/use-case/AsyncUseCase";
 import { AssociationIdentifier } from "../../identifier-objects";
 import getAssociationIdentifiers, { GetAssociationIdentifiers } from "./get-association-identifiers";
@@ -12,8 +12,12 @@ export class GetOneAssociationIdentifier implements AsyncUseCase<string, Associa
 
     async execute(input: string) {
         const identifiers = await this.getIdentifiers.execute(input);
+
         if (identifiers.length > 1) {
-            throw new MultipleAssociationsError();
+            // we don't know how to choose between duplicates, so we take the first
+            const withBoth = identifiers.filter(assoIdentifier => assoIdentifier.hasBoth())[0];
+            if (withBoth) return withBoth;
+            return identifiers[0];
         } else if (identifiers.length === 0) {
             throw new NotAssociationError();
         }

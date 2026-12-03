@@ -13,7 +13,7 @@ describe("GetAssociationIdentifiers UseCase", () => {
     } as unknown as jest.Mocked<AssociationSearchAdapter>;
     const usecase = new GetAssociationIdentifiers(mockAdapter);
 
-    it("returns AssociationIdentifier from the given identifier if not match found", async () => {
+    it("returns AssociationIdentifier from the given identifier if no match found", async () => {
         mockAdapter.findByIdentifier.mockResolvedValueOnce(null);
         const expected = [AssociationIdentifier.fromSiren(ASSOCIATION_SEARCH.siren!)];
         const actual = await usecase.execute(ASSOCIATION_SEARCH.siren!.value);
