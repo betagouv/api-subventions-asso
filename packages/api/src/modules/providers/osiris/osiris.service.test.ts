@@ -2,11 +2,10 @@ import Rna from "../../../identifier-objects/Rna";
 import Siren from "../../../identifier-objects/Siren";
 import Siret from "../../../identifier-objects/Siret";
 import { VALID_REQUEST_ERROR_CODE } from "./osiris.errors";
-import osirisService from "./osiris.service";
+import osirisService, { OsirisService } from "./osiris.service";
 import { osirisActionAdapter, osirisRequestAdapter } from "../../../adapters/outputs/db/providers/osiris";
 import OsirisActionEntity from "./entities/OsirisActionEntity";
 import OsirisRequestEntity from "./entities/OsirisRequestEntity";
-import rnaSirenService from "../../rna-siren/rna-siren.service";
 import { ReadableStream } from "stream/web";
 import { APPLICATION_LINK_TO_CHORUS } from "../../application-flat/__fixtures__/application-flat.fixture";
 import applicationFlatService from "../../application-flat/application-flat.service";
@@ -16,6 +15,7 @@ import { cursorToStream } from "../../application-flat/application-flat.helper";
 import osirisJoiner from "../../../adapters/outputs/db/providers/osiris/osiris.joiner";
 import { ApplicationFlatEntity } from "../../../entities/flats/ApplicationFlatEntity";
 import DEFAULT_ASSOCIATION from "../../../../tests/__fixtures__/association.fixture";
+import { RnaSirenAdapter } from "../../../adapters/outputs/db/rna-siren/rna-siren.adapter";
 
 jest.mock("../../application-flat/application-flat.helper");
 jest.mock("../../../adapters/outputs/db/providers/osiris");
@@ -68,19 +68,23 @@ describe("OsirisService", () => {
     });
 
     describe("bulkAddRequest", () => {
+        const mockRnaSirenAdapter = { insertMany: jest.fn() } as unknown as jest.Mocked<RnaSirenAdapter>;
+
+        const service = new OsirisService(mockRnaSirenAdapter);
+
         const REQUESTS = [
             { association: { rna: "W000000001", siret: "12345678900001" } },
             { association: { rna: "W000000002", siret: "12345678900002" } },
         ] as unknown as OsirisRequestEntity[];
 
         it("calls osiris port", async () => {
-            await osirisService.bulkAddRequest(REQUESTS);
+            await service.bulkAddRequest(REQUESTS);
             expect(osirisRequestAdapter.bulkUpsert).toHaveBeenCalledWith(REQUESTS);
         });
 
         it("calls rna siren", async () => {
-            await osirisService.bulkAddRequest(REQUESTS);
-            expect(rnaSirenService.insertMany).toHaveBeenCalledWith([
+            await service.bulkAddRequest(REQUESTS);
+            expect(mockRnaSirenAdapter.insertMany).toHaveBeenCalledWith([
                 { rna: new Rna("W000000001"), siren: new Siren("123456789") },
                 { rna: new Rna("W000000002"), siren: new Siren("123456789") },
             ]);
