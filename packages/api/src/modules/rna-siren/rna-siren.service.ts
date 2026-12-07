@@ -1,38 +1,10 @@
 import { DuplicateIndexError } from "../../shared/errors/dbError/DuplicateIndexError";
 import rnaSirenAdapter from "../../adapters/outputs/db/rna-siren/rna-siren.adapter";
 import RnaSirenEntity from "../../entities/RnaSirenEntity";
-import Rna from "../../identifier-objects/Rna";
-import Siren from "../../identifier-objects/Siren";
 import AssociationIdentifier from "../../identifier-objects/AssociationIdentifier";
 import { FullAssociationIdentifier } from "../../identifier-objects/@types/StructureIdentifier";
-import FindRnaSirenUseCase from "../providers/api-asso/use-cases/find-rna-siren.use-case";
-import { findRnaSiren } from "../providers/api-asso/use-cases/api-asso.use-case.factory";
 
 export class RnaSirenService {
-    constructor(private findApiAssoRnaSiren: FindRnaSirenUseCase) {}
-
-    async find(identifier: Rna | Siren, offline = false): Promise<RnaSirenEntity[] | null> {
-        const entities = await rnaSirenAdapter.find(identifier);
-
-        if (entities || offline) return entities;
-
-        const newEntity = await this.findFromApiAsso(identifier);
-        if (newEntity) return [newEntity];
-        return null;
-    }
-
-    async findFromApiAsso(identifier: Rna | Siren): Promise<RnaSirenEntity | null> {
-        const rnaSiren = await this.findApiAssoRnaSiren.execute(identifier);
-
-        if (!rnaSiren) return null;
-
-        const entity = new RnaSirenEntity(rnaSiren.rna, rnaSiren.siren);
-
-        await this.insert(entity);
-
-        return entity;
-    }
-
     async insert(entity: RnaSirenEntity) {
         try {
             await rnaSirenAdapter.insert(entity);
@@ -65,6 +37,6 @@ export class RnaSirenService {
     }
 }
 
-const rnaSirenService = new RnaSirenService(findRnaSiren);
+const rnaSirenService = new RnaSirenService();
 
 export default rnaSirenService;

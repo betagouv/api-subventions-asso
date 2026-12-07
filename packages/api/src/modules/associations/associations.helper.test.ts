@@ -5,7 +5,6 @@ import providers from "../providers";
 import apiAssoService from "../providers/api-asso/api-asso.service";
 import uniteLegaleEntrepriseService from "../providers/unite-legale-entreprise/unite-legale.entreprise.service";
 import { LEGAL_CATEGORIES_ACCEPTED } from "../../shared/LegalCategoriesAccepted";
-import rnaSirenService from "../rna-siren/rna-siren.service";
 import Rna from "../../identifier-objects/Rna";
 import Siren from "../../identifier-objects/Siren";
 import AssociationIdentifier from "../../identifier-objects/AssociationIdentifier";
@@ -22,7 +21,6 @@ describe("associationHelper", () => {
     const RNA = new Rna("W000000001");
     const SIREN = new Siren("100000001");
     const INVALID_IDENTIFIER = {} as unknown as AssociationIdentifier;
-    const rnaSirenServiceFindOne = jest.spyOn(rnaSirenService, "find");
     const sirenePort = { findOneBySiren: jest.fn() } as unknown as jest.Mocked<SireneUniteLegalePort>;
     const associationHelper = new AssociationsHelper(sirenePort);
 
@@ -68,8 +66,6 @@ describe("associationHelper", () => {
         });
 
         it("should return false when api asso return an association without categorie_juridique", async () => {
-            // @ts-expect-error: mock
-            rnaSirenServiceFindOne.mockImplementationOnce(() => null);
             // @ts-expect-error: mock
             uniteLegaleEntrepriseService.isEntreprise.mockResolvedValueOnce(false);
             // @ts-expect-error: mock
