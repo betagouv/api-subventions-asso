@@ -19,7 +19,6 @@ import { RnaSirenAdapter } from "../../../adapters/outputs/db/rna-siren/rna-sire
 
 jest.mock("../../application-flat/application-flat.helper");
 jest.mock("../../../adapters/outputs/db/providers/osiris");
-jest.mock("../../rna-siren/rna-siren.service");
 jest.mock("../../application-flat/application-flat.service");
 
 const SIREN = new Siren(DEFAULT_ASSOCIATION.siren);
