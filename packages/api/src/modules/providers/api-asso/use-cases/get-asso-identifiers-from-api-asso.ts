@@ -1,8 +1,12 @@
+import AsyncUseCase from "../../../../@types/use-case/AsyncUseCase";
 import ApiAssoPort from "../../../../adapters/outputs/api/api-asso/api-asso.port";
-import { Rna, Siren } from "../../../../identifier-objects";
+import { AssociationIdentifier, Rna, Siren } from "../../../../identifier-objects";
 import { hasEmptyProperties } from "../../../../shared/helpers/ObjectHelper";
 
-export default class FindRnaSirenUseCase {
+export default class GetAssociationIdentifiersFromApiAsso implements AsyncUseCase<
+    Rna | Siren,
+    AssociationIdentifier | null
+> {
     constructor(private apiAssoPort: ApiAssoPort) {}
 
     async execute(identifier: Rna | Siren) {
@@ -27,6 +31,6 @@ export default class FindRnaSirenUseCase {
             rna = new Rna(identiteRna);
         }
 
-        return { rna, siren };
+        return AssociationIdentifier.fromSirenAndRna(siren, rna);
     }
 }

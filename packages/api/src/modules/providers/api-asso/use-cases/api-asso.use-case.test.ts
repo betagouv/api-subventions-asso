@@ -3,7 +3,7 @@ import { ASSOCIATION_DTO } from "../../../../adapters/inputs/http/__fixtures__/a
 import { Rna, Siren } from "../../../../identifier-objects";
 import { fixtureAsso as STRUCTURE_DTO } from "../__fixtures__/ApiAssoStructureFixture";
 import { RNA_STRUCTURE_DTO } from "../__fixtures__/RnaStructureFixture";
-import FindRnaSirenUseCase from "./find-rna-siren.use-case";
+import GetAssociationIdentifierFromApiAsso from "./get-asso-identifiers-from-api-asso";
 import GetRnaAssoUseCase from "./get-rna-asso.use-case";
 import TransformRnaStructureToAssoUseCase from "./transform-rna-structure-to-asso.use-case";
 
@@ -17,11 +17,11 @@ describe("ApiAsso Use Cases", () => {
     const SIREN = new Siren(DEFAULT_ASSOCIATION.siren);
     const RNA = new Rna(DEFAULT_ASSOCIATION.rna);
 
-    describe("FindRnaSiren", () => {
-        let useCase: FindRnaSirenUseCase;
+    describe("GetAssociationIdentifierFromApiAsso", () => {
+        let useCase: GetAssociationIdentifierFromApiAsso;
         beforeEach(() => {
             // @ts-expect-error: inject mock
-            useCase = new FindRnaSirenUseCase(mockApiAssoPort);
+            useCase = new GetAssociationIdentifierFromApiAsso(mockApiAssoPort);
         });
 
         it("should return null if identite is undefined", async () => {
