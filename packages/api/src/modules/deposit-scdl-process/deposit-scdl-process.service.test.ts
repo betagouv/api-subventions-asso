@@ -100,7 +100,7 @@ describe("DepositScdlProcessService", () => {
     } as unknown as jest.Mocked<AssociationSearchPort>;
 
     beforeEach(() => {
-        mockAssociationSearchPort.findByIdentifier.mockResolvedValue(ASSOCIATION_SEARCH_ENTITIES[0]);
+        mockAssociationSearchPort.findByIdentifier.mockResolvedValue([ASSOCIATION_SEARCH_ENTITIES[0]]);
         mockDepositLogPort = createMockDepositLogPort();
         depositScdlProcessService = new DepositScdlProcessService(mockDepositLogPort, mockAssociationSearchPort);
 

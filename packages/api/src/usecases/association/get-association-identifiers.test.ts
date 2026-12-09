@@ -11,7 +11,7 @@ import { GetAssociationIdentifiers } from "./get-association-identifiers";
 describe("GetAssociationIdentifiers UseCase", () => {
     const ASSOCIATION_SEARCH = { ...ASSOCIATION_SEARCH_ENTITIES[0] };
     const mockAdapter = {
-        findByIdentifier: jest.fn().mockResolvedValue(ASSOCIATION_SEARCH),
+        findByIdentifier: jest.fn().mockResolvedValue([ASSOCIATION_SEARCH]),
     } as unknown as jest.Mocked<AssociationSearchAdapter>;
     const mockGetFromApiAsso = {
         execute: jest.fn().mockResolvedValue(ASSOCIATION_IDENTIFIER),
@@ -20,7 +20,7 @@ describe("GetAssociationIdentifiers UseCase", () => {
     const usecase = new GetAssociationIdentifiers(mockAdapter, mockGetFromApiAsso, mockRnaSirenAdapter);
 
     it("returns AssociationIdentifier from the given identifier if no match found", async () => {
-        mockAdapter.findByIdentifier.mockResolvedValueOnce(null);
+        mockAdapter.findByIdentifier.mockResolvedValueOnce([]);
         mockGetFromApiAsso.execute.mockResolvedValueOnce(null);
         const expected = [AssociationIdentifier.fromSiren(ASSOCIATION_SEARCH.siren!)];
         const actual = await usecase.execute(ASSOCIATION_SEARCH.siren!.value);
@@ -34,13 +34,13 @@ describe("GetAssociationIdentifiers UseCase", () => {
     });
 
     it("fetches result from api asso if nothing en database", async () => {
-        mockAdapter.findByIdentifier.mockResolvedValueOnce(null);
+        mockAdapter.findByIdentifier.mockResolvedValueOnce([]);
         await usecase.execute(ASSOCIATION_SEARCH.rna!.value);
         expect(mockGetFromApiAsso.execute).toHaveBeenCalledWith(ASSOCIATION_SEARCH.rna!);
     });
 
     it("returns result from api asso", async () => {
-        mockAdapter.findByIdentifier.mockResolvedValueOnce(null);
+        mockAdapter.findByIdentifier.mockResolvedValueOnce([]);
         const expected = [ASSOCIATION_IDENTIFIER];
         const actual = await usecase.execute(ASSOCIATION_SEARCH.rna!.value);
         expect(actual).toEqual(expected);

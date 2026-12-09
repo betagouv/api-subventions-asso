@@ -16,7 +16,7 @@ export interface FindByTextOptions {
 export interface AssociationSearchPort {
     createIndexes(): Promise<void>;
     findByText(text: string, options?: FindByTextOptions): Promise<AssociationSearchEntity[]>;
-    findByIdentifier(identifier: Siren | Rna, location?: SearchLocation): Promise<AssociationSearchEntity | null>;
+    findByIdentifier(identifier: Siren | Rna, location?: SearchLocation): Promise<AssociationSearchEntity[]>;
     upsertFromEstablishment(entities: EstablishmentAssociationSearch[]): Promise<void>;
     upsertFromSirene(entities: UniteLegaleAssociationSearch[]): Promise<void>;
     upsertFromRna(entities: RnaAssociationSearch[]): Promise<void>;

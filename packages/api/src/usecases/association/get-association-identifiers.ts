@@ -28,16 +28,19 @@ export class GetAssociationIdentifiers implements AsyncUseCase<string, Associati
             const result = await this.adapter.findByIdentifier(identifier);
 
             // ApiAsso is updated more frequently on Rna, and maybe Sirene too
-            if (!result) {
+            if (result.length === 0) {
                 const apiAssoResult = await this.getFromApiAsso.execute(identifier);
                 if (!apiAssoResult) return this.fromInput(identifier);
                 await this.rnaSirenAdapter.insert(new RnaSirenEntity(apiAssoResult.rna, apiAssoResult.siren));
                 return [apiAssoResult];
             }
 
-            // @TODO: should already be an array after #4121
-            if (result?.rna && result?.siren) return [AssociationIdentifier.fromSirenAndRna(result.siren, result.rna)];
-            return this.fromInput(identifier);
+            return result.map(association => {
+                if (association.rna && association.siren)
+                    return AssociationIdentifier.fromSirenAndRna(association.siren, association.rna);
+                else if (association.rna) return AssociationIdentifier.fromRna(association.rna);
+                return AssociationIdentifier.fromSiren(association.siren!);
+            });
         } else throw new IdentifierNotHandledError(identifier);
     }
 
