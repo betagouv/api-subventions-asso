@@ -6,6 +6,7 @@ import { isRna, isSiren } from "$lib/helpers/identifierHelper";
 import associationService, {
     type PaginatedAssociationSearchResult,
 } from "$lib/resources/associations/association.service";
+import rnaSirenService from "$lib/resources/open-source/rna-siren/rna-siren.service";
 import { removeWhiteSpace } from "$lib/helpers/stringHelper";
 import { SearchSort } from "dto";
 
@@ -49,12 +50,11 @@ export default class SearchController {
             });
 
             // display alert if there are duplicates in rna-siren links
-            if (isAssociationIdSearch) {
-                const duplicates = search.results.flatMap(association => {
-                    const identifier = [association.rna, association.siren].find(id => id && id !== inputId);
-                    return identifier ? [identifier] : [];
-                });
-                this.duplicatesFromIdentifier.set(duplicates.length ? duplicates : null);
+            if (isAssociationIdSearch && search.results.length) {
+                const linkedIdentifierKey = isSiren(inputId) ? "rna" : "siren";
+                const links = await rnaSirenService.getAssociatedIdentifier(inputId).catch(() => null);
+                const duplicates = [...new Set(links?.map(link => link[linkedIdentifierKey]))];
+                this.duplicatesFromIdentifier.set(duplicates.length > 1 ? duplicates : null);
             } else this.duplicatesFromIdentifier.set(null);
 
             this.searchResults.set(search);

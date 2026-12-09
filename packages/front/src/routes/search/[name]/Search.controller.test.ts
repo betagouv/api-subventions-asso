@@ -9,12 +9,14 @@ vi.mock("$lib/helpers/identifierHelper");
 const mockedIdentifierHelper = vi.mocked(IdentifierHelper);
 
 import associationService from "$lib/resources/associations/association.service";
+import rnaSirenService from "$lib/resources/open-source/rna-siren/rna-siren.service";
 import { decodeQuerySearch, encodeQuerySearch } from "$lib/helpers/urlHelper";
 import { goto } from "$app/navigation";
 import { SearchSort } from "dto";
 
 vi.mock("$lib/resources/associations/association.service");
 const mockedAssociationService = vi.mocked(associationService);
+vi.mock("$lib/resources/open-source/rna-siren/rna-siren.service");
 vi.mock("$lib/helpers/urlHelper");
 vi.mock("$lib/helpers/identifierHelper");
 vi.mock("$app/navigation");
@@ -74,6 +76,7 @@ describe("SearchController", () => {
 
         it("should set duplicate store", async () => {
             mockedIdentifierHelper.isRna.mockReturnValue(true);
+            vi.mocked(rnaSirenService.getAssociatedIdentifier).mockResolvedValueOnce([RNA_SIREN_1, RNA_SIREN_2]);
             await controller.fetchAssociations();
             mockedIdentifierHelper.isRna.mockRestore();
             expect(controller.duplicatesFromIdentifier.value).toEqual([RNA_SIREN_1.siren, RNA_SIREN_2.siren]);
@@ -83,11 +86,13 @@ describe("SearchController", () => {
             const singleResult = { ...DUPLICATED_RESULTS, results: [RNA_SIREN_1], total: 1 };
             mockedAssociationService.search.mockResolvedValueOnce(singleResult);
             mockedIdentifierHelper.isRna.mockReturnValueOnce(true);
+            vi.mocked(rnaSirenService.getAssociatedIdentifier).mockResolvedValueOnce([RNA_SIREN_1, RNA_SIREN_1]);
             vi.mocked(encodeQuerySearch).mockReturnValueOnce(RNA);
 
             await controller.fetchAssociations();
 
             expect(controller.searchResults.value).toEqual(singleResult);
+            expect(controller.duplicatesFromIdentifier.value).toBeNull();
             expect(vi.mocked(goto)).toHaveBeenLastCalledWith(`/search/${RNA}`, { replaceState: true });
         });
 
