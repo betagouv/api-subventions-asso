@@ -1,9 +1,5 @@
 module.exports = {
     async up(db) {
-        await db
-            .collection("chorus-fse")
-            .dropIndex("budgetaryYear_1_societyCode_1_paymentRequestPostNum_1_paymentRequestNum_1");
-
         await db.collection("chorus-fse").updateMany(
             {},
             {
@@ -51,9 +47,8 @@ module.exports = {
             ])
             .toArray();
 
-        await db.collection("chorus-fse").createIndex(
-            { exercice: 1, codeSociete: 1, numPosteDP: 1, numeroDemandePaiement: 1 },
-            { unique: true },
-        );
+        await db
+            .collection("chorus-fse")
+            .createIndex({ exercice: 1, codeSociete: 1, numPosteDP: 1, numeroDemandePaiement: 1 }, { unique: true });
     },
 };

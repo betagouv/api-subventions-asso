@@ -13,7 +13,6 @@ export class ChorusFseAdapter extends MongoAdapter<ChorusFseDbo> implements Chor
         const exercice: keyof ChorusFseDbo = "exercice";
         const numPosteDP: keyof ChorusFseDbo = "numPosteDP";
         const numeroDemandePaiement: keyof ChorusFseDbo = "numeroDemandePaiement";
-
         await this.collection.createIndex(
             {
                 [exercice]: 1,

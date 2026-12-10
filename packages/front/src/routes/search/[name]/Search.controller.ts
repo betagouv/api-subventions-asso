@@ -49,11 +49,10 @@ export default class SearchController {
             });
 
             // display alert if there are duplicates in rna-siren links
-            if (isAssociationIdSearch) {
-                const duplicates = search.results.flatMap(association => {
-                    const identifier = [association.rna, association.siren].find(id => id && id !== inputId);
-                    return identifier ? [identifier] : [];
-                });
+            if (isAssociationIdSearch && search.results.length > 1) {
+                const duplicates = search.results
+                    .map(association => [association.rna, association.siren].find(id => id && id !== inputId))
+                    .filter(identifier => identifier) as string[];
                 this.duplicatesFromIdentifier.set(duplicates.length ? duplicates : null);
             } else this.duplicatesFromIdentifier.set(null);
 
