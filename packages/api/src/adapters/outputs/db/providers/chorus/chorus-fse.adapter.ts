@@ -9,20 +9,19 @@ export class ChorusFseAdapter extends MongoAdapter<ChorusFseDbo> implements Chor
 
     public async createIndexes() {
         // use TS to avoid typo in index names
-        const codeSociete: keyof ChorusFseDbo = "codeSociete";
-        const exercice: keyof ChorusFseDbo = "exercice";
-        const numPosteDP: keyof ChorusFseDbo = "numPosteDP";
-        const numeroDemandePaiement: keyof ChorusFseDbo = "numeroDemandePaiement";
-
-        await this.collection.createIndex(
-            {
-                [exercice]: 1,
-                [codeSociete]: 1,
-                [numPosteDP]: 1,
-                [numeroDemandePaiement]: 1,
-            },
-            { unique: true },
-        );
+        // const codeSociete: keyof ChorusFseDbo = "codeSociete";
+        // const exercice: keyof ChorusFseDbo = "exercice";
+        // const numPosteDP: keyof ChorusFseDbo = "numPosteDP";
+        // const numeroDemandePaiement: keyof ChorusFseDbo = "numeroDemandePaiement";
+        // await this.collection.createIndex(
+        //     {
+        //         [exercice]: 1,
+        //         [codeSociete]: 1,
+        //         [numPosteDP]: 1,
+        //         [numeroDemandePaiement]: 1,
+        //     },
+        //     { unique: true },
+        // );
     }
 
     // only for integ tests
