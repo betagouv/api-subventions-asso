@@ -28,7 +28,7 @@
 </script>
 
 <PageTitle title={pageTitle} />
-<main>
+<div>
     <div class="fr-container">
         <div class="fr-grid-row fr-grid-row--center">
             {#if $currentView === "welcome"}
@@ -62,7 +62,7 @@
             {/if}
         </div>
     </div>
-</main>
+</div>
 
 <style>
     .form-container {

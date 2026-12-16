@@ -11,7 +11,7 @@
     <div class="fr-container">
         <div class="fr-footer__body">
             <div class="fr-footer__brand fr-enlarge-link">
-                <a href={resolve("/")} title="Retour à l’accueil">
+                <a href={resolve("/")} title="République française - Retour à l’accueil">
                     <p class="fr-logo">
                         République
                         <br />
