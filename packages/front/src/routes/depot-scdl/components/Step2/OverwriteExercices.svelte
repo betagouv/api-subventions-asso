@@ -56,11 +56,11 @@
                     titleClass="fr-h6">
                     {#snippet headers()}
                         {#if children}{@render children()}{:else}
-                            <th class="fr-cell--fixed" role="columnheader">
+                            <th class="fr-cell--fixed" scope="col">
                                 <span class="fr-sr-only">Sélectionner</span>
                             </th>
                             {#each headerLabels as header (header)}
-                                <th>{header}</th>
+                                <th scope="col">{header}</th>
                             {/each}
                         {/if}
                     {/snippet}

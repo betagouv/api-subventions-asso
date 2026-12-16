@@ -79,7 +79,7 @@
                 {#snippet headers()}
                     {#if children}{@render children()}{:else}
                         {#each headerLabels as header (header)}
-                            <th>{header}</th>
+                            <th scope="col">{header}</th>
                         {/each}
                     {/if}
                 {/snippet}

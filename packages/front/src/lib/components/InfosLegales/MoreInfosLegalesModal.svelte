@@ -18,11 +18,16 @@
 
 <ModalContent title="Détail des informations recueillies">
     <Alert small={true} role="none">Certaines formulations peuvent différer selon les fournisseurs de données</Alert>
-    <Table hideTitle={true} rows={$dataWithType.rows} bordered={false} scrollable={false}>
+    <Table
+        title="Détail des informations recueillies"
+        hideTitle={true}
+        rows={$dataWithType.rows}
+        bordered={false}
+        scrollable={false}>
         {#snippet headers()}
             {#if children}{@render children()}{:else}
                 {#each $dataWithType.headers as header (header)}
-                    <th>{header}</th>
+                    <th scope="col">{header}</th>
                 {/each}
             {/if}
         {/snippet}

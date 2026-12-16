@@ -5,6 +5,8 @@
         id?: string;
         title?: string;
         hideTitle?: boolean;
+        // caption only read by screen readers, keeps the visible caption unchanged
+        srTitle?: string;
         size?: "sm" | "md" | "lg";
         rows?: string[][];
         scrollable?: boolean;
@@ -24,6 +26,7 @@
         id = uuid(),
         title = "",
         hideTitle = false,
+        srTitle = "",
         size = "md",
         rows = [],
         scrollable = true,
@@ -50,7 +53,9 @@
         <div class="fr-table__container">
             <div class="fr-table__content">
                 <table class:no-outer-border={customLight} id="table-{id}" class:fr-cell--multiline={multiline}>
-                    <caption class:fr-sr-only={hideTitle} class={titleClass}>{title}</caption>
+                    <caption class:fr-sr-only={hideTitle} class={titleClass}>
+                        {title}{#if srTitle}<span class="fr-sr-only">{srTitle}</span>{/if}
+                    </caption>
                     <thead>
                         <tr>
                             {#if typeof headers === "function"}
