@@ -24,6 +24,12 @@ assignees: ''
 
 <!-- Dépendances connues et questions à résoudre ; laisser explicite toute ambiguïté. -->
 
+### Statut de la proposition
+
+À cadrer
+
+<!-- Valeurs proposées : À cadrer, À valider, Prête à prioriser, En pause, Retenue. Quand elle est retenue pour le backlog engagé, retirer le label proposition. -->
+
 ### Notes techniques
 
 <!-- Pistes ou contraintes techniques connues, sans les confondre avec les critères d’acceptation. -->

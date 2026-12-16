@@ -38,4 +38,6 @@ assignees: ''
 
 ### Statut de la proposition
 
-<!-- À préciser au fil du cadrage. -->
+À cadrer
+
+<!-- Valeurs proposées : À cadrer, À valider, Prête à prioriser, En pause, Retenue. Quand elle est retenue pour le backlog engagé, retirer le label proposition. -->
