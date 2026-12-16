@@ -2,7 +2,6 @@ import { AggregationCursor } from "mongodb";
 import { ProviderEnum } from "../../../@enums/ProviderEnum";
 import { isOsirisRequestId } from "../../../shared/Validators";
 import ProviderCore from "../provider.core";
-import rnaSirenService from "../../rna-siren/rna-siren.service";
 import Siret from "../../../identifier-objects/Siret";
 import Siren from "../../../identifier-objects/Siren";
 import Rna from "../../../identifier-objects/Rna";
@@ -11,16 +10,18 @@ import OsirisMapper from "./osiris.mapper";
 import OsirisActionEntity from "./entities/OsirisActionEntity";
 import OsirisRequestEntity from "./entities/OsirisRequestEntity";
 import ApplicationFlatProvider from "../../application-flat/@types/applicationFlatProvider";
-import { ReadableStream } from "stream/web";
+import { ReadableStream } from "node:stream/web";
 import { ApplicationFlatEntity } from "../../../entities/flats/ApplicationFlatEntity";
 import applicationFlatService from "../../application-flat/application-flat.service";
 import osirisJoiner, { OsirisRequestWithActions } from "../../../adapters/outputs/db/providers/osiris/osiris.joiner";
 import { cursorToStream } from "../../application-flat/application-flat.helper";
 import { BulkUpsertResult } from "../../../adapters/outputs/db/@types/bulk-upsert-result";
 import { VALID_REQUEST_ERROR_CODE, InvalidOsirisRequestError } from "./osiris.errors";
+import rnaSirenAdapter, { RnaSirenAdapter } from "../../../adapters/outputs/db/rna-siren/rna-siren.adapter";
+import RnaSirenEntity from "../../../entities/RnaSirenEntity";
 
 export class OsirisService extends ProviderCore implements ApplicationFlatProvider {
-    constructor() {
+    constructor(private rnaSirenAdapter: RnaSirenAdapter) {
         super({
             name: "OSIRIS",
             type: ProviderEnum.raw,
@@ -31,7 +32,7 @@ export class OsirisService extends ProviderCore implements ApplicationFlatProvid
     }
 
     public async bulkAddRequest(requests: OsirisRequestEntity[]): Promise<BulkUpsertResult> {
-        const rnaSirens: { rna: Rna; siren: Siren }[] = [];
+        const rnaSirens: RnaSirenEntity[] = [];
 
         for (const request of requests) {
             const rna = request.association?.rna;
@@ -47,7 +48,7 @@ export class OsirisService extends ProviderCore implements ApplicationFlatProvid
 
         const [metadataRequests] = await Promise.all([
             osirisRequestAdapter.bulkUpsert(requests),
-            rnaSirenService.insertMany(rnaSirens),
+            this.rnaSirenAdapter.insertMany(rnaSirens),
         ]);
 
         return metadataRequests;
@@ -141,6 +142,6 @@ export class OsirisService extends ProviderCore implements ApplicationFlatProvid
     }
 }
 
-const osirisService: OsirisService = new OsirisService();
+const osirisService: OsirisService = new OsirisService(rnaSirenAdapter);
 
 export default osirisService;
