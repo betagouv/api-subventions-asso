@@ -32,16 +32,26 @@
 </script>
 
 {#each headers as header, index (index)}
-    <th aria-sort={sortDirectionIndex[index].sortDirection}>
+    <th
+        scope="col"
+        aria-sort={sortDirectionIndex[index].sortDirection === "none"
+            ? undefined
+            : sortDirectionIndex[index].sortDirection}>
         <div class="fr-cell--sort">
             <span class="fr-cell__title">{header.name}</span>
             {#if header.tooltip}
-                <span aria-describedby="header-tooltip-{index}" class="fr-icon-question-line high-blue-france fr-ml-2v">
+                <span
+                    tabindex="0"
+                    role="img"
+                    aria-label="Aide : {header.name}"
+                    aria-describedby="header-tooltip-{index}"
+                    class="fr-icon-question-line high-blue-france fr-ml-2v">
                 </span>
                 <Tooltip id="header-tooltip-{index}"><p>{header.tooltip}</p></Tooltip>
             {/if}
             <ButtonSort
                 onclick={() => handleSort(index)}
+                label={header.name}
                 id="table-{id}-{index}-sort-asc-desc"
                 sortDirection={sortDirectionIndex[index].sortDirection} />
         </div>

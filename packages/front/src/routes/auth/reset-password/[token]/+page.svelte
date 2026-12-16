@@ -53,6 +53,7 @@
                         ctrl.onSubmit();
                     }}>
                     <DefinePassword
+                        passwordRulesId="password-format-rules"
                         onerror={() => ctrl.disableSubmit()}
                         onvalid={() => ctrl.enableSubmit()}
                         bind:values={$values} />

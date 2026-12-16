@@ -5,7 +5,7 @@
     const SvelteComponent = $derived($modal);
 </script>
 
-<dialog aria-labelledby="fr-modal-title" id="fr-modal" class="fr-modal">
+<dialog aria-labelledby="fr-modal-title" id="fr-modal" class="fr-modal" role="dialog">
     <div class="fr-container fr-container--fluid fr-container-md">
         <div class="fr-grid-row fr-grid-row--center">
             <div class="fr-col-12 fr-col-md-8 fr-col-lg-8">

@@ -99,8 +99,8 @@
     class={classes}
     {disabled}
     {title}
-    aria-controls={ariaControls}
-    data-fr-opened={ariaControls.length ? "false" : ""}
+    aria-controls={ariaControls || undefined}
+    data-fr-opened={ariaControls ? "false" : undefined}
     type={htmlType}>
     {@render children?.()}
 </button>

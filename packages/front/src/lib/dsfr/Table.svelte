@@ -50,14 +50,14 @@
         <div class="fr-table__container">
             <div class="fr-table__content">
                 <table class:no-outer-border={customLight} id="table-{id}" class:fr-cell--multiline={multiline}>
-                    <caption class:fr-sr-only={hideTitle} class={titleClass} aria-hidden={hideTitle}>{title}</caption>
+                    <caption class:fr-sr-only={hideTitle} class={titleClass}>{title}</caption>
                     <thead>
                         <tr>
                             {#if typeof headers === "function"}
                                 {@render headers()}
                             {:else if Array.isArray(headers)}
                                 {#each headers as header, index (header)}
-                                    <th class={headersSize[index] ? `fr-cell--${headersSize[index]}` : ""}>
+                                    <th scope="col" class={headersSize[index] ? `fr-cell--${headersSize[index]}` : ""}>
                                         {header}
                                     </th>
                                 {/each}

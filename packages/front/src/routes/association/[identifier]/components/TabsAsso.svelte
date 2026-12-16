@@ -16,7 +16,7 @@
     let { titles, associationIdentifier }: Props = $props();
 </script>
 
-<Tabs {titles}>
+<Tabs {titles} label="Informations sur l'association">
     {#snippet tabContent()}
         {#each titles as _title, index (_title)}
             <TabContent selected={index === 0} {index}>

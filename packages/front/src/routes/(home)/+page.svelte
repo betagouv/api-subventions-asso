@@ -12,7 +12,7 @@
 </script>
 
 {#if ctrl.successMessage}
-    <Alert type="success" title={ctrl.successMessage.title}>
+    <Alert type="success" title={ctrl.successMessage.title} role="status">
         {ctrl.successMessage.content}
     </Alert>
 {/if}

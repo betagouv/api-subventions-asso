@@ -17,7 +17,7 @@
 </script>
 
 <ModalContent title="Détail des informations recueillies">
-    <Alert small={true}>Certaines formulations peuvent différer selon les fournisseurs de données</Alert>
+    <Alert small={true} role="none">Certaines formulations peuvent différer selon les fournisseurs de données</Alert>
     <Table hideTitle={true} rows={$dataWithType.rows} bordered={false} scrollable={false}>
         {#snippet headers()}
             {#if children}{@render children()}{:else}

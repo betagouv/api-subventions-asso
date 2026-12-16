@@ -47,12 +47,11 @@
                     value={option.value}
                     {required}
                     bind:group={value}
-                    onchange={() => onchange(option)} />
-                <label
-                    class="fr-label"
-                    for="{id}-{i}"
                     aria-invalid={errorMsgHtml ? "true" : undefined}
-                    aria-errormessage={errorMsgHtml ? descErrorElement : undefined}>
+                    aria-errormessage={errorMsgHtml ? descErrorElement : undefined}
+                    aria-describedby={errorMsgHtml ? descErrorElement : undefined}
+                    onchange={() => onchange(option)} />
+                <label class="fr-label" for="{id}-{i}">
                     {option.label}
                     {#if option.hintHtml}<span class="fr-hint-text">{@html option.hintHtml}</span>{/if}
                 </label>

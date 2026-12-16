@@ -58,7 +58,7 @@
                     this={titleTag}
                     class="fr-card__title fr-{titleStyle}{keepSpaceForTitle ? ` min-height-${titleEllipsis}` : ''}">
                     <a
-                        href={url}
+                        href={url || undefined}
                         {onclick}
                         class="fr-card__link overflow-ellipsis-{titleEllipsis}"
                         {target}

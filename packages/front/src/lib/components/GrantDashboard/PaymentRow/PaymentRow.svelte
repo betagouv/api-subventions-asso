@@ -20,8 +20,22 @@
         <td
             class="clickable payment"
             {onclick}
-            aria-controls={openModal ? "fr-modal" : ""}
+            aria-controls={openModal ? "fr-modal" : undefined}
             data-fr-opened={openModal ? "true" : "false"}>
+            {#if i === 0 && openModal}
+                <!-- keyboard / screen reader access to the modal, visually hidden (the whole cell is clickable) -->
+                <button
+                    type="button"
+                    class="fr-sr-only"
+                    aria-controls="fr-modal"
+                    data-fr-opened="false"
+                    onclick={event => {
+                        event.stopPropagation();
+                        onclick();
+                    }}>
+                    Voir le détail des versements
+                </button>
+            {/if}
             {#if cell.title}
                 <TableCellTitle>{cell.title}</TableCellTitle>
             {/if}

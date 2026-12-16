@@ -27,7 +27,7 @@
         disabled = false,
         type = "text",
         name = `input-${id}`,
-        autocomplete = "false",
+        autocomplete = undefined,
         placeholder = "",
         error = "",
         errorMsg = null,
@@ -37,7 +37,7 @@
         onchange = () => {},
     }: Props = $props();
 
-    const spellcheck = $derived(!["given-name", "family-name"].includes(name));
+    const spellcheck = $derived(!["given-name", "family-name"].includes(autocomplete ?? name));
     const descErrorElement = $derived(`${name}-desc-error`);
 
     /*
@@ -68,8 +68,9 @@
         {required}
         {disabled}
         use:typeAction
-        aria-invalid={errorMsg ? "true" : undefined}
-        aria-errormessage={errorMsg ? descErrorElement : undefined}
+        aria-invalid={error ? "true" : undefined}
+        aria-errormessage={error && errorMsg ? descErrorElement : undefined}
+        aria-describedby={error && errorMsg ? descErrorElement : undefined}
         {onblur}
         {oninput}
         {onchange} />

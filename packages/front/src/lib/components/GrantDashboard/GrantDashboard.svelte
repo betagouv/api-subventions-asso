@@ -35,13 +35,14 @@
 {:then}
     <div class="fr-grid-row fr-pt-4w fr-pb-2w flex space-between">
         <h2>Subventions</h2>
-        <div class="baseline">
+        <div class="baseline" aria-live="polite">
             {#if $grants && $grants.length}
                 {#if $isExtractLoading}
                     <Button icon="refresh-line" iconPosition="right" disabled={true}>Chargement</Button>
                 {:else}
                     <Button onclick={() => ctrl.download()} icon="download-line" iconPosition="right">
                         Télécharger les données
+                        <span class="fr-sr-only">(format CSV)</span>
                     </Button>
                 {/if}
             {/if}
@@ -50,7 +51,11 @@
     <div class="fr-grid-row flex space-between">
         <div class="fr-col-3">
             {#if $exerciseOptions?.length}
-                <Select bind:selected={$selectedExercise} options={$exerciseOptions} />
+                <Select
+                    bind:selected={$selectedExercise}
+                    options={$exerciseOptions}
+                    label="Exercice"
+                    hideLabel={true} />
             {/if}
         </div>
         <div class="align-bottom">

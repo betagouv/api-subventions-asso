@@ -46,7 +46,9 @@
                             cette page.
                         </Alert>
                     {:else if $saveStatus === "saved"}
-                        <Alert type="success" small={true}>Vos modifications ont bien été enregistrées.</Alert>
+                        <Alert type="success" small={true} role="status">
+                            Vos modifications ont bien été enregistrées.
+                        </Alert>
                     {:else if $saveStatus === "error"}
                         <Alert type="error" small={true}>
                             Une erreur est survenue lors de l'enregistrement de vos données.

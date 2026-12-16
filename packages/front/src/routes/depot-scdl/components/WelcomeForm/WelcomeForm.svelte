@@ -20,7 +20,7 @@
         </ul>
     </div>
 
-    <Alert type="info">
+    <Alert type="info" role="none">
         Vous souhaitez en savoir plus sur le SCDL ou sur le dépôt de vos données ? Rejoignez notre webinaire
         d'information et d'accompagnement pour découvrir le SCDL, comprendre les étapes de création et de dépôt de vos
         données, et poser vos questions à notre équipe. <TargetBlankLink

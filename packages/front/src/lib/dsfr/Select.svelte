@@ -7,6 +7,7 @@
         options: SelectOption[];
         selected?: string | number | undefined;
         label?: string;
+        hideLabel?: boolean;
         narrow?: boolean;
         id?: string;
         required?: boolean;
@@ -18,6 +19,7 @@
         options,
         selected = $bindable(undefined),
         label = undefined,
+        hideLabel = false,
         narrow = false,
         id = nanoid(7),
         required = false,
@@ -34,7 +36,7 @@
 
 <div class="fr-select-group" style:width={narrow ? "fit-content" : undefined}>
     {#if label}
-        <label class="fr-label" for={name}>{label}</label>
+        <label class="fr-label" class:fr-sr-only={hideLabel} for={name}>{label}</label>
     {/if}
     <select
         bind:value={selected}

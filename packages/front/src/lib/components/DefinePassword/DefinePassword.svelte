@@ -2,7 +2,13 @@
     import DefinePasswordController from "./DefinePassword.controller";
     import PasswordInput from "$lib/dsfr/PasswordInput.svelte";
 
-    let { values = $bindable({ password: "", confirmPwd: "" }), onerror = () => {}, onvalid = () => {} } = $props();
+    let {
+        values = $bindable({ password: "", confirmPwd: "" }),
+        // id of the element describing the expected password format, if displayed
+        passwordRulesId = undefined,
+        onerror = () => {},
+        onvalid = () => {},
+    } = $props();
 
     const controller = new DefinePasswordController(values, event => (event === "error" ? onerror() : onvalid()));
     const { passwordErrorMsg, showPasswordError, confirmPwdErrorMsg, showConfirmError } = controller;
@@ -27,9 +33,11 @@
 </script>
 
 <fieldset class="fr-fieldset">
+    <legend class="fr-sr-only">Définition du mot de passe</legend>
     <div class="fr-fieldset__element">
         <PasswordInput
             label="Mot de passe"
+            describedBy={passwordRulesId}
             bind:value={password}
             oninput={updatePassword}
             error={$showPasswordError}

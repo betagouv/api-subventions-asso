@@ -86,6 +86,7 @@
             <div class="fr-fieldset__element fr-mt-2v">
                 <PasswordInput
                     label="Mot de passe"
+                    autocomplete="current-password"
                     bind:value={password}
                     forgetPasswordUrl={controller.forgetPasswordUrl} />
             </div>

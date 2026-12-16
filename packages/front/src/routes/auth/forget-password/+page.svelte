@@ -23,7 +23,7 @@
             </div>
         {:then}
             {#if $firstSubmitted}
-                <Alert type="success">
+                <Alert type="success" role="status">
                     <p>
                         Si vous possédez déjà un compte sur Data.Subvention, vous recevrez un mail pour réinitialiser
                         votre mot de passe.

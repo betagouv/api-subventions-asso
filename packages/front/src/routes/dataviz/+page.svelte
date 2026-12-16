@@ -13,7 +13,7 @@
 {#await amountsVsProgramRegionDataPromise}
     <FullPageSpinner description="Chargement des données en cours ..." />
 {:then result}
-    <Alert type="warning">
+    <Alert type="warning" role="none">
         Ceci est une beta, les données présentes peuvent inclure des données de fondation. Nous nous efforçons de
         nettoyer les données rapidement.
     </Alert>
