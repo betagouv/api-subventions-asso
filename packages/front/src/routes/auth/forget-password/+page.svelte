@@ -53,10 +53,12 @@
                 ctrl.onSubmit();
             }}>
             <fieldset class="fr-fieldset fr-my-4w">
+                <legend class="fr-sr-only">Demande de réinitialisation du mot de passe</legend>
                 <div class="fr-fieldset__element">
                     <Input
                         label="Entrez l'email utilisé lors de la création du compte :"
                         id="email"
+                        autocomplete="email"
                         bind:value={$email}
                         required
                         type="email" />

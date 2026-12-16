@@ -22,7 +22,7 @@
 
 <h2>{PAGE_ADMIN_USERS_CREATE_NAME}</h2>
 <div class="input-layout">
-    <Input label="Email" bind:value={email} />
+    <Input label="Email" type="email" bind:value={email} />
 </div>
 <Button onclick={createUser}>Envoyer</Button>
 

@@ -33,6 +33,7 @@
             type="text"
             bind:value={search}
             placeholder="Recherche par email (insensible à la casse)"
+            id="admin-search-input"
             name="admin-search-input"
             class="fr-input" />
         <button class="fr-btn" title="Rechercher">Rechercher</button>

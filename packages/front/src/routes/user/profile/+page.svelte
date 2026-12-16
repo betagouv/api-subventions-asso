@@ -59,6 +59,7 @@
                 </div>
                 {#if $user}
                     <fieldset class="fr-fieldset fr-mt-6w">
+                        <legend class="fr-sr-only">Vos informations personnelles</legend>
                         <SignupModule
                             bind:user={$user!}
                             onchange={() => controller.onChange()}
@@ -68,6 +69,7 @@
                     <div class="separator fr-mb-6w fr-mt-4w"></div>
 
                     <fieldset class="fr-fieldset">
+                        <legend class="fr-sr-only">Votre type d'administration</legend>
                         <div
                             class="fr-fieldset__element fr-fieldset__element--inline fr-fieldset__element--inline-grow">
                             <Select
