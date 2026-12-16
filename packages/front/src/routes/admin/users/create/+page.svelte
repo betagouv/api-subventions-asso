@@ -20,7 +20,7 @@
     <Alert title="L'adresse n'est pas valide ou est déjà liée à un compte utilisateur" />
 {/if}
 
-<h2>{PAGE_ADMIN_USERS_CREATE_NAME}</h2>
+<h1 class="fr-h2">{PAGE_ADMIN_USERS_CREATE_NAME}</h1>
 <div class="input-layout">
     <Input label="Email" type="email" bind:value={email} />
 </div>

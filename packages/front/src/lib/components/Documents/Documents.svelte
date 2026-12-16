@@ -58,8 +58,8 @@
 
             <div class="fr-sr-only">
                 Ci-dessous une liste de documents liés à {controller.resourceNameWithDemonstrative}. Chaque document est
-                associée à une checbkox qui sélectionne le document pour un téléchargement groupé sous forme de zip, et,
-                si le document n'est pas sélectionné, d'un lien de téléchargement pour le document seul.
+                associée à une case à cocher qui sélectionne le document pour un téléchargement groupé sous forme de
+                zip, et, si le document n'est pas sélectionné, d'un lien de téléchargement pour le document seul.
             </div>
 
             <DocumentSection

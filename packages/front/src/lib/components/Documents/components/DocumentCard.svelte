@@ -61,6 +61,7 @@
                 title="Télécharger"
                 ariaDescribedBy="description-document-{controller.checkBoxId}">
                 Télécharger
+                <span class="fr-sr-only">&nbsp;{controller.documentLabel}</span>
             </TargetBlankLink>
         </div>
     </div>

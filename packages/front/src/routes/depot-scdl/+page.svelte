@@ -38,6 +38,7 @@
             {:else if $currentView === "form" && $currentStep}
                 {@const SvelteComponent = $currentStepComponent}
                 <div class="fr-col-12 fr-col-lg-10">
+                    <h1 class="fr-sr-only">Dépôt de données au format SCDL</h1>
                     <div class="fr-mb-6v">
                         <StepIndicator currentStep={$currentStep} {stepsDesc}></StepIndicator>
                     </div>

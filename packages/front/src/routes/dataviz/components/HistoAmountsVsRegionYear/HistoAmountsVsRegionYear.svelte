@@ -26,4 +26,8 @@
     });
 </script>
 
-<svg bind:this={svg} />
+<!-- RGAA 1.3: the detailed data is available in the table "Montant des subventions que l'Etat a versé" -->
+<svg
+    bind:this={svg}
+    role="img"
+    aria-label="Histogramme de l'évolution des subventions versées par exercice selon la société de rattachement comptable. Les données détaillées sont disponibles dans le tableau « Montant des subventions que l'Etat a versé »." />

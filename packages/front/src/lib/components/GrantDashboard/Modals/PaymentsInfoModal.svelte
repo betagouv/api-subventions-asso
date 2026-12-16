@@ -15,6 +15,7 @@
     const tableId = "payments-modal";
 </script>
 
+<h1 id="fr-modal-title" class="fr-sr-only">Détail des versements</h1>
 {#if $data.payments}
     <Table id={tableId} srTitle="Détail des versements">
         {#snippet headers()}

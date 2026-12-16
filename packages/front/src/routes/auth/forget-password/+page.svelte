@@ -18,7 +18,7 @@
         <div class="svg">
             <img src={padlockSvg} alt="" />
         </div>
-        <h2 class="fr-mt-6v text-center">Mot de passe oublié ?</h2>
+        <h1 class="fr-h2 fr-mt-6v text-center">Mot de passe oublié ?</h1>
         {#await $promise}
             <div class="fr-mb-5w fr-mt-n4w">
                 <Spinner />

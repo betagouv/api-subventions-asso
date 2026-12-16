@@ -17,7 +17,9 @@
         <p>
             Si vous êtes arrivé sur cette page en cliquant sur un lien du site, merci de nous contacter via
             {ctrl.contactEmail}
-            pour que nous puissions trouver la panne 🕵️‍♀️.
+            pour que nous puissions trouver la panne
+            <span aria-hidden="true">🕵️‍♀️</span>
+            .
         </p>
         <div class="flex">
             <a

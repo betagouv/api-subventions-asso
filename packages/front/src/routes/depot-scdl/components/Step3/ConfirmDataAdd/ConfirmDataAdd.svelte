@@ -119,7 +119,7 @@
     </div>
 
     <div class="fr-mt-4v">
-        <h6 class="fr-mb-0">A savoir :</h6>
+        <h3 class="fr-h6 fr-mb-0">A savoir :</h3>
         <ul>
             <li>Vos imports n’impactent que les exercices que vous transmettez.</li>
             <li>Les données des exercices non inclus dans votre fichier sont conservées.</li>

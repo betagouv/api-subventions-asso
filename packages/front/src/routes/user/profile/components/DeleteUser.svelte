@@ -13,7 +13,7 @@
 
 <div class="bordered-frame">
     <p class="red">
-        <span class="fr-icon-close-line"></span>
+        <span class="fr-icon-close-line" aria-hidden="true"></span>
         Vous souhaitez supprimer votre compte ?
     </p>
     <p>La suppression de votre compte entraine une suppression de toutes vos données et historique de recherche.</p>

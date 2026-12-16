@@ -12,7 +12,8 @@
     <p>
         Merci pour votre contribution au partage des données sur les subventions publiques.
         <br />
-        Votre fichier a été validé et intégré avec succès dans notre base. 🎉
+        Votre fichier a été validé et intégré avec succès dans notre base.
+        <span aria-hidden="true">🎉</span>
     </p>
 
     <p>Vous pouvez dès à présent déposer un autre fichier pour un SIRET différent si besoin.</p>
