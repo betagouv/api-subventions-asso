@@ -108,9 +108,13 @@ export class DepositScdlProcessService {
         }
 
         try {
-            const entity = await this.associationSearchPort.findByIdentifier(new Siren(Siret.getSiren(siret)));
-            if (!entity) return undefined;
-            else return entity.name;
+            const associations = await this.associationSearchPort.findByIdentifier(new Siren(Siret.getSiren(siret)));
+            if (associations.length === 0) return undefined;
+            else {
+                const mostAccurateName = associations.find(asso => asso.rna && asso.siren); // select any association with both rna and siren
+                if (!mostAccurateName) return associations[0].name; // else select the first one
+                return mostAccurateName.name;
+            }
         } catch (e) {
             console.log(e);
             console.error(`Error while looking up allocator name for siret ${siret}`);

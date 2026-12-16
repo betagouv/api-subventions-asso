@@ -4,7 +4,7 @@ import { Search } from "./search";
 
 describe("Search Use Case", () => {
     const mockSearchPort = {
-        findByIdentifier: jest.fn().mockResolvedValue(ASSOCIATION_SEARCH_ENTITIES[0]),
+        findByIdentifier: jest.fn().mockResolvedValue([ASSOCIATION_SEARCH_ENTITIES[0]]),
         findByText: jest.fn().mockResolvedValue(ASSOCIATION_SEARCH_ENTITIES),
     } as unknown as AssociationSearchPort;
     const SEARCH_INPUT = {

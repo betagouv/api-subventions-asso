@@ -114,7 +114,7 @@ describe("Association Use Cases", () => {
 
     describe("CheckSirenIsFromAsso", () => {
         const mockAssociationPort = {
-            findByIdentifier: jest.fn().mockResolvedValue({}),
+            findByIdentifier: jest.fn().mockResolvedValue([{}]),
         } as unknown as AssociationSearchPort;
         const mockEntreprisePort = {
             findOneBySiren: jest.fn().mockResolvedValue({}),
@@ -129,7 +129,7 @@ describe("Association Use Cases", () => {
         const useCase = new CheckSirenIsFromAssoUseCase(mockAssociationPort, mockEntreprisePort, mockApiAssoService);
 
         beforeAll(() => {
-            jest.mocked(mockAssociationPort.findByIdentifier).mockResolvedValue(null);
+            jest.mocked(mockAssociationPort.findByIdentifier).mockResolvedValue([]);
             jest.mocked(mockEntreprisePort.findOneBySiren).mockResolvedValue(null);
             jest.mocked(mockApiAssoService.findAssociationBySiren).mockResolvedValue({ categorie_juridique: [] });
         });
@@ -141,7 +141,7 @@ describe("Association Use Cases", () => {
 
         it("returns true when siren is found from rna-siren", async () => {
             // @ts-expect-error: mock partial document
-            jest.mocked(mockAssociationPort.findByIdentifier).mockResolvedValueOnce({ siren: SIREN });
+            jest.mocked(mockAssociationPort.findByIdentifier).mockResolvedValueOnce([{ siren: SIREN }]);
             const actual = await useCase.execute(SIREN);
             expect(actual).toEqual(true);
         });

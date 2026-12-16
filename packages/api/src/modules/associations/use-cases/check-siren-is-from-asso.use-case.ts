@@ -16,7 +16,7 @@ export class CheckSirenIsFromAssoUseCase {
 
     async execute(siren: Siren) {
         // sirene collection stores only association data
-        if (await this.associationPort.findByIdentifier(siren)) return true;
+        if ((await this.associationPort.findByIdentifier(siren)).length > 0) return true;
         // entreprise collection stores only entreprise siren
         if (await this.entreprisePort.findOneBySiren(siren)) return false;
 
