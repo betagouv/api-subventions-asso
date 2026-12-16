@@ -8,8 +8,10 @@
 
     const controller = new DataVizController();
     const { amountsVsProgramRegionDataPromise } = controller;
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title="Visualisation des données" />
 {#await amountsVsProgramRegionDataPromise}
     <FullPageSpinner description="Chargement des données en cours ..." />
 {:then result}

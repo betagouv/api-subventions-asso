@@ -21,8 +21,10 @@
     const isSubmitActive = $derived(ctrl.isSubmitActive);
     const validationTokenStore = $derived(ctrl.validationTokenStore);
     const title = $derived(ctrl.title);
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle {title} />
 <div class="fr-mb-8w">
     <div class="fr-grid-row fr-grid-row--center fr-grid-row--gutters">
         <div class="fr-col fr-col-lg-8">

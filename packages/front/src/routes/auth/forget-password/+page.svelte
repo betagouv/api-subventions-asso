@@ -9,8 +9,10 @@
 
     const ctrl = new ForgetPwdController();
     const { email, promise, firstSubmitted } = ctrl;
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title="Mot de passe oublié" />
 <div class="fr-grid-row fr-grid-row--center fr-p-8v">
     <div class="fr-col-6 fr-p-8v fr-m-auto bordered-frame">
         <div class="svg">

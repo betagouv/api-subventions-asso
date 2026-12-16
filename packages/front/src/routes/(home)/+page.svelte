@@ -9,8 +9,10 @@
     const ctrl = new HomeController(data.query);
     const searchHistory = ctrl.searchHistory;
     const recentSearches = $derived([...$searchHistory].reverse());
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title="Accueil" />
 {#if ctrl.successMessage}
     <Alert type="success" title={ctrl.successMessage.title} role="status">
         {ctrl.successMessage.content}

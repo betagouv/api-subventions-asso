@@ -16,6 +16,18 @@
     const controller = $derived(new AssociationController(identifier));
     const associationPromise = $derived(controller.associationPromise);
     const titles = $derived(controller.titles);
+
+    let pageTitle = $state("Association");
+    $effect(() => {
+        pageTitle = `Association ${identifier}`;
+        associationPromise
+            .then(association => {
+                const asso = association as { denomination_rna?: string; denomination_siren?: string } | undefined;
+                const name = asso?.denomination_rna || asso?.denomination_siren;
+                if (name) pageTitle = `${name} - Association`;
+            })
+            .catch(() => (pageTitle = `Erreur - Association ${identifier}`));
+    });
     let duplicatesFromRna: string[] | null = $state(null);
     let duplicatesFromSiren: string[] | null = $state(null);
 
@@ -32,8 +44,10 @@
             unsubscribeDuplicatesFromSiren();
         };
     });
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title={pageTitle} />
 {#await associationPromise}
     <FullPageSpinner description="Chargement de l'association {identifier} en cours ..." />
 {:then association}

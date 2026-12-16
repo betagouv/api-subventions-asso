@@ -3,8 +3,10 @@
     import TargetBlankLink from "$lib/components/TargetBlankLink.svelte";
 
     const { getContact } = getContext("app");
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title="Contactez-nous" />
 <h1>Contactez-nous</h1>
 
 <p>

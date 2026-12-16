@@ -32,8 +32,10 @@
         void $searchResults;
         return ctrl.updateNbEtabsLabel();
     });
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title="Résultats de recherche pour « {name} »" />
 <div class="fr-my-6v">
     <AssociationSearchForm
         bind:value={$inputSearch}

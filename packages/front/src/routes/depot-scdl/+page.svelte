@@ -15,11 +15,19 @@
     const ctrl = new DepositScdlController(stepComponents);
     const { currentStep, currentView, currentStepComponent, stepsDesc, currentLoadingMessage, isLoading } = ctrl;
 
+    const pageTitle = $derived(
+        $currentView === "form" && $currentStep
+            ? `Étape ${$currentStep} sur ${stepsDesc.length} - Dépôt de données SCDL`
+            : "Dépôt de données SCDL",
+    );
+
     onMount(async () => {
         await ctrl.onMount();
     });
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title={pageTitle} />
 <main>
     <div class="fr-container">
         <div class="fr-grid-row fr-grid-row--center">

@@ -47,8 +47,6 @@
                     value={option.value}
                     {required}
                     bind:group={value}
-                    aria-invalid={errorMsgHtml ? "true" : undefined}
-                    aria-errormessage={errorMsgHtml ? descErrorElement : undefined}
                     aria-describedby={errorMsgHtml ? descErrorElement : undefined}
                     onchange={() => onchange(option)} />
                 <label class="fr-label" for="{id}-{i}">

@@ -18,8 +18,10 @@
         controller.onMount(saveAlertElement, modalCtrlButton);
         controller.init();
     });
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title="Mon compte" />
 <div class="fr-grid-row">
     <div class=" fr-col-offset-2 fr-col-8">
         <h1 class="fr-h2">Bienvenue sur votre compte</h1>

@@ -14,8 +14,10 @@
 
     const ctrl = new AdminUserAccountListController();
     const { users, domainError, newDomain } = ctrl;
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title="{PAGE_ADMIN_USERS_ACCOUNT_NAME} - Administration" />
 {#await ctrl.promises}
     <Spinner description="Chargement des utilisateurs en cours ..." />
 {:then}

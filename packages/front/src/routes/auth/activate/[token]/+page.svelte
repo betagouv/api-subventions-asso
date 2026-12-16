@@ -14,8 +14,10 @@
     $effect(() => {
         controller.init();
     });
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title="Créer votre compte" />
 {#if $validationTokenStore === "waiting"}
     <div class="fr-mb-5w fr-mt-n4w">
         <Spinner />

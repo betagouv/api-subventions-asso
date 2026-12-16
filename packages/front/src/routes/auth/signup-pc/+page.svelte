@@ -5,8 +5,10 @@
 
     const controller = new SignupPCController();
     const { errorMessage } = controller;
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title="Finaliser votre inscription" />
 {#if $errorMessage}
     <ErrorAlert message={$errorMessage} />
 {/if}

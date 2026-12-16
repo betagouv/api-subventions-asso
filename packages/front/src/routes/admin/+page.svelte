@@ -1,7 +1,9 @@
 <script>
     import Card from "$lib/dsfr/Card.svelte";
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title="Administration" />
 <div class="fr-grid-row fr-grid-row--center fr-grid-row--gutters">
     <div class="fr-col fr-col-lg-12">
         <div class="fr-grid-row fr-grid-row--left">
