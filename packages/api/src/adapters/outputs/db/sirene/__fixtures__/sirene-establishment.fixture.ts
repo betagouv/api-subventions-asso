@@ -15,4 +15,6 @@ export const ESTABLISHMENT_DBO: SireneEstablishmentDbo = {
     numeroVoieEtablissement: "69",
     siren: DEFAULT_ASSOCIATION.siren,
     typeVoieEtablissement: "RUE",
+    activitePrincipaleEtablissement: null,
+    etatAdministratifEtablissement: null,
 };

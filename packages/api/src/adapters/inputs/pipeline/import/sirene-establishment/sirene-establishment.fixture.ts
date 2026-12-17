@@ -15,4 +15,6 @@ export const SIRENE_ESTABLISHMENT_DTO: SireneEstablishmentDto = {
     codeCommuneEtablissement: "75101",
     codePaysEtrangerEtablissement: "",
     libellePaysEtrangerEtablissement: "",
+    activitePrincipaleEtablissement: null,
+    etatAdministratifEtablissement: null,
 };

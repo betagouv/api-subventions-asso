@@ -1,5 +1,5 @@
-import { ASSOCIATION_SEARCH_ENTITIES } from "../../../../../domain/__fixtures__/association-search.fixture";
 import { addMonths } from "../../../../../shared/helpers/DateHelper";
+import { ASSOCIATION_SEARCH_DBOS } from "../../../../outputs/db/association-search/__fixtures__/association-search.fixture";
 import { AssociationSearchAdapter } from "../../../../outputs/db/association-search/association-search.adapter";
 import { DataLogPort } from "../../../../outputs/db/data-log/data-log.port";
 import { RnaAdapter } from "../../../../outputs/db/rna/rna.adapter";
@@ -10,7 +10,7 @@ import { RNA_WALDEC_DTO } from "./rna.dto.fixture";
 import { RnaMapper } from "./rna.mapper";
 import { RnaPipeline } from "./rna.pipeline";
 
-function* fakeParse(batches: RnaWaldecDto[][]) {
+async function* fakeParse(batches: RnaWaldecDto[][]) {
     for (const batch of batches) {
         yield batch;
     }
@@ -25,6 +25,7 @@ describe("RNA pipeline", () => {
     })(new Date(RNA_WALDEC_DTO.maj_time)); // make filtering pass
 
     const BATCHES = [[RNA_WALDEC_DTO, RNA_WALDEC_DTO], [RNA_WALDEC_DTO]];
+    const [association] = ASSOCIATION_SEARCH_DBOS;
 
     const parser = {
         parse: jest.fn().mockImplementation(() => fakeParse(BATCHES)),
@@ -32,26 +33,27 @@ describe("RNA pipeline", () => {
 
     const mapper = {
         toDbo: jest.fn().mockImplementation(_dto => RNA_DBO),
-        toAssociationSearch: jest.fn().mockImplementation(_dbo => ASSOCIATION_SEARCH_ENTITIES[0]),
+        toAssociationSearch: jest.fn().mockReturnValue(association),
     } as unknown as jest.Mocked<RnaMapper>;
 
     const adapter = {
         insertMany: jest.fn().mockResolvedValue(undefined),
         upsertMany: jest.fn().mockResolvedValue(undefined),
-    } as unknown as RnaAdapter;
+    } as unknown as jest.Mocked<RnaAdapter>;
 
     const searchAdapter = {
         upsertFromRna: jest.fn().mockResolvedValue(undefined),
-    } as unknown as AssociationSearchAdapter;
+    } as unknown as jest.Mocked<AssociationSearchAdapter>;
 
     const mockLogsAdapter = {
         getLastImportByProvider: jest.fn().mockResolvedValue(IMPORT_DATE),
     } as unknown as jest.Mocked<DataLogPort>;
 
+    const updateMetadata = { execute: jest.fn() };
     let pipeline: RnaPipeline;
 
     beforeEach(() => {
-        pipeline = new RnaPipeline(parser, mapper, adapter, searchAdapter, mockLogsAdapter);
+        pipeline = new RnaPipeline(parser, mapper, adapter, searchAdapter, mockLogsAdapter, updateMetadata);
     });
 
     describe("run", () => {
@@ -77,51 +79,38 @@ describe("RNA pipeline", () => {
             expect(parser.parse).toHaveBeenCalledWith(FILE_PATH);
         });
 
-        it("filter dto that were not updated since last import", async () => {
+        it("skips records unchanged since the last import", async () => {
+            const unchanged = { ...RNA_WALDEC_DTO, maj_time: IMPORT_DATE.toISOString() };
+            jest.mocked(parser.parse).mockReturnValueOnce(fakeParse([[unchanged, RNA_WALDEC_DTO]]));
+
             await pipeline.run(FILE_PATH);
 
-            const BATCHES = [
-                [
-                    RNA_WALDEC_DTO,
-                    { ...RNA_WALDEC_DTO, maj_time: IMPORT_DATE.toISOString() }, // filter this one
-                ],
-                [RNA_WALDEC_DTO],
-            ];
-
-            // filter out filtered dto from BATCHES
-            [BATCHES[0][0], BATCHES[1][0]].flat().forEach((dto, index) => {
-                expect(mapper.toDbo).toHaveBeenNthCalledWith(index + 1, dto);
-            });
+            expect(mapper.toDbo.mock.calls).toEqual([[RNA_WALDEC_DTO]]);
         });
 
         it("transform dtos into dbos", async () => {
             await pipeline.run(FILE_PATH);
 
-            [BATCHES[0][0], BATCHES[1][0]].flat().forEach((dto, index) => {
-                expect(mapper.toDbo).toHaveBeenNthCalledWith(index + 1, dto);
-            });
+            expect(mapper.toDbo.mock.calls.flat()).toEqual(BATCHES.flat());
         });
 
         it("updates association-search collection", async () => {
             await pipeline.run(FILE_PATH);
 
-            BATCHES.forEach((_dto, index) => {
-                expect(searchAdapter.upsertFromRna).toHaveBeenNthCalledWith(
-                    index + 1,
-                    BATCHES[index].map(_dbo => ASSOCIATION_SEARCH_ENTITIES[0]),
-                );
-            });
+            expect(searchAdapter.upsertFromRna.mock.calls.flat()).toEqual([[association, association], [association]]);
+        });
+
+        it("updates territory search by SIREN and RNA", async () => {
+            const { siren, rna } = association;
+            await pipeline.run(FILE_PATH);
+
+            expect(updateMetadata.execute).toHaveBeenLastCalledWith({ sirens: [siren], rnas: [rna] });
         });
 
         it("persists only data that has been updated or added", async () => {
             await pipeline.run(FILE_PATH);
 
-            BATCHES.forEach((_dto, index) => {
-                expect(adapter.upsertMany).toHaveBeenNthCalledWith(
-                    index + 1,
-                    BATCHES[index].map(_dto => RNA_DBO),
-                );
-            });
+            expect(adapter.upsertMany.mock.calls.flat()).toEqual([[RNA_DBO, RNA_DBO], [RNA_DBO]]);
         });
 
         it("persists all data", async () => {
@@ -131,12 +120,7 @@ describe("RNA pipeline", () => {
             mockLogsAdapter.getLastImportByProvider.mockResolvedValueOnce(null);
             await pipeline.run(FILE_PATH);
 
-            BATCHES.forEach((_dto, index) => {
-                expect(adapter.insertMany).toHaveBeenNthCalledWith(
-                    index + 1,
-                    BATCHES[index].map(_dto => RNA_DBO),
-                );
-            });
+            expect(adapter.insertMany.mock.calls.flat()).toEqual([[RNA_DBO, RNA_DBO], [RNA_DBO]]);
         });
     });
 });
