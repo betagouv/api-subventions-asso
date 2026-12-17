@@ -1,4 +1,5 @@
 import { goto } from "$app/navigation";
+import { getAssociationSearchUrl } from "$lib/resources/associations/association.helper";
 import {
     getTerritorySearchUrl,
     hasTerritorySearchLocations,
@@ -21,10 +22,14 @@ export default class TerritorySearchController {
     }
 
     copySearchUrl(url: string) {
-        return navigator.clipboard.writeText(url);
+        return navigator.clipboard.writeText(new URL(url, window.location.origin).href);
     }
 
-    onSubmit(params: TerritorySearchParams) {
+    static onAssociationSubmit(value: string, location?: string, nameOnly = false) {
+        return goto(getAssociationSearchUrl(value, location, nameOnly));
+    }
+
+    static onTerritorySubmit(params: TerritorySearchParams) {
         return goto(getTerritorySearchUrl({ ...params, page: 1 }));
     }
 }

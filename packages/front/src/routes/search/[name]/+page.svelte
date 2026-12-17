@@ -6,8 +6,7 @@
     import AssociationSearchForm from "$lib/components/AssociationSearchForm/AssociationSearchForm.svelte";
     import SearchTabs from "$lib/components/SearchTabs/SearchTabs.svelte";
     import TerritorySearchForm from "$lib/components/TerritorySearchForm/TerritorySearchForm.svelte";
-    import { getTerritorySearchUrl } from "$lib/resources/territory-search/territory-search.helper";
-    import { goto } from "$app/navigation";
+    import TerritorySearchController from "../TerritorySearch.controller";
     import Pagination from "$lib/dsfr/Pagination.svelte";
     import Alert from "$lib/dsfr/Alert.svelte";
     import { page } from "$lib/store/kit.store";
@@ -51,7 +50,7 @@
             </div>
         {/snippet}
         {#snippet territory(active)}
-            <TerritorySearchForm {active} onSubmit={params => goto(getTerritorySearchUrl(params))} />
+            <TerritorySearchForm {active} onSubmit={TerritorySearchController.onTerritorySubmit} />
         {/snippet}
     </SearchTabs>
 </div>

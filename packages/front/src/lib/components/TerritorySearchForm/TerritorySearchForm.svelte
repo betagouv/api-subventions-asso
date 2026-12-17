@@ -4,12 +4,10 @@
     import TerritoryLocationPicker from "$lib/components/TerritoryLocationPicker/TerritoryLocationPicker.svelte";
     import TerritoryLocationTags from "$lib/components/TerritoryLocationPicker/TerritoryLocationTags.svelte";
     import { untrack } from "svelte";
-    import type { TerritorySearchProgramsDto, TerritorySearchLocations } from "dto";
-    import { getTerritorySearchGeography } from "$lib/resources/territory-search/territory-search-geography";
-    import territorySearchPort from "$lib/resources/territory-search/territory-search.port";
+    import type { TerritorySearchProgramsDto } from "dto";
+    import TerritorySearchFormController from "./TerritorySearchForm.controller";
     import {
         getTerritorySearchCriteriaKey,
-        getTerritorySearchDefaultYear,
         hasTerritorySearchLocations,
         type TerritorySearchParams,
     } from "$lib/resources/territory-search/territory-search.helper";
@@ -24,82 +22,27 @@
 
     let { active, initialParams = {}, searchPromise, onSubmit }: Props = $props();
 
-    // svelte-ignore state_referenced_locally
-    const initial: TerritorySearchParams = {
-        postalCodes: [],
-        departmentCodes: [],
-        regionCodes: [],
-        keyword: "",
-        programs: [],
-        ...initialParams,
-    };
-    const initialCriteriaKey = getTerritorySearchCriteriaKey(initial);
-    const defaultYear = getTerritorySearchDefaultYear();
+    const initial = untrack(() => initialParams);
+    const ctrl = new TerritorySearchFormController(initial);
+    const { defaultYear, initialCriteriaKey } = ctrl;
+    const { state: geography, load: loadCatalog } = ctrl.geography;
+    const { state: exercises, load: loadExercises } = ctrl.exercises;
+    const initialFilters = ctrl.getFilters(initial);
 
-    let locations = $state<TerritorySearchLocations>({
-        postalCodes: initial.postalCodes,
-        departmentCodes: initial.departmentCodes,
-        regionCodes: initial.regionCodes,
-    });
-    let keyword = $state(initial.keyword);
-    let programs = $state<string[]>(initial.programs);
-    let year = $state(initial.year);
-    let minimum = $state(initial.minPaidCents);
-    let maximum = $state(initial.maxPaidCents);
-    let apeCode = $state(initial.apeCode ?? "");
-    let excludeClosed = $state(initial.excludeClosed ?? true);
+    let locations = $state(ctrl.initialLocations);
+    let keyword = $state(initial.keyword ?? "");
+    const filters = $state(initialFilters);
     let locationError = $state<string | undefined>();
     let filterError = $state<string | undefined>();
-    let filtersOpen = $state(countFilters(initial) > 0);
+    let filtersOpen = $state(ctrl.countFilters(initialFilters) > 0);
 
-    const { state: geography, load: loadCatalog } = createCatalog(getTerritorySearchGeography);
-    const { state: exercises, load: loadExercises } = createCatalog(() => territorySearchPort.exercises());
-    const catalog = $derived(geography.data ?? { departments: [], regions: [] });
-    const years = $derived.by(() => {
-        const options = exercises.data?.map(exercise => exercise.year) ?? [];
-        if (year !== undefined && !options.includes(year)) options.unshift(year);
-        if (!options.includes(defaultYear)) options.unshift(defaultYear);
-        return options;
-    });
-
-    const criteria = $derived({
-        ...locations,
-        keyword: keyword.trim(),
-        year,
-        minPaidCents: minimum,
-        maxPaidCents: maximum,
-        apeCode: apeCode.trim().toUpperCase(),
-        excludeClosed,
-    });
+    const catalog = $derived($geography.data ?? { departments: [], regions: [] });
+    const years = $derived(ctrl.getYears($exercises.data, filters.year));
+    const criteria = $derived(ctrl.getCriteria(locations, keyword, filters));
     const hasLocations = $derived(hasTerritorySearchLocations(locations));
     const criteriaKey = $derived(getTerritorySearchCriteriaKey(criteria));
-    const apeIsValid = $derived(!criteria.apeCode || /^\d{2}\.?\d{2}[A-Z]$/.test(criteria.apeCode));
-    const nbActiveFilters = $derived(countFilters({ ...criteria, programs }));
-
-    function countFilters(filters: TerritorySearchParams) {
-        return (
-            filters.programs.length +
-            Number(filters.year !== undefined && filters.year !== defaultYear) +
-            Number(filters.minPaidCents !== undefined || filters.maxPaidCents !== undefined) +
-            Number(Boolean(filters.apeCode?.trim())) +
-            Number(filters.excludeClosed === false)
-        );
-    }
-
-    function createCatalog<T>(request: () => Promise<T>) {
-        const state = $state<{ data?: T; status: "idle" | "loading" | "error" }>({ status: "idle" });
-        async function load() {
-            if (state.data || state.status === "loading") return;
-            state.status = "loading";
-            try {
-                state.data = await request();
-                state.status = "idle";
-            } catch {
-                state.status = "error";
-            }
-        }
-        return { state, load };
-    }
+    const apeIsValid = $derived(ctrl.isValidApe(criteria.apeCode));
+    const nbActiveFilters = $derived(ctrl.countFilters(filters));
 
     $effect(() => {
         if (hasLocations) locationError = undefined;
@@ -114,21 +57,8 @@
     });
 
     function resetFilters() {
-        year = undefined;
-        minimum = undefined;
-        maximum = undefined;
-        apeCode = "";
-        excludeClosed = true;
-        programs = [];
+        Object.assign(filters, ctrl.getFilters());
         filterError = undefined;
-    }
-
-    function validateFilters() {
-        const { minPaidCents: min = 0, maxPaidCents: max = Number.MAX_SAFE_INTEGER } = criteria;
-        if (!Number.isSafeInteger(min) || !Number.isSafeInteger(max) || min < 0 || min > max) {
-            return "Renseignez une fourchette de versements valide.";
-        }
-        if (!apeIsValid) return "Saisissez un code APE au format 93.12Z.";
     }
 
     function handleSubmit() {
@@ -138,12 +68,12 @@
         }
 
         locationError = undefined;
-        filterError = validateFilters();
+        filterError = ctrl.validateFilters(criteria);
         if (filterError) {
             filtersOpen = true;
             return;
         }
-        onSubmit({ ...criteria, programs });
+        onSubmit({ ...criteria, programs: filters.programs });
     }
 </script>
 
@@ -152,8 +82,8 @@
         <TerritoryLocationPicker
             bind:locations
             {catalog}
-            catalogLoading={geography.status === "loading"}
-            catalogError={geography.status === "error"}
+            catalogLoading={$geography.status === "loading"}
+            catalogError={$geography.status === "error"}
             error={locationError}
             onRetryCatalog={loadCatalog} />
         <div class="keyword-field">
@@ -198,13 +128,16 @@
                 <select
                     id="territory-search-year"
                     class="fr-select"
-                    bind:value={() => year ?? defaultYear, value => (year = value === defaultYear ? undefined : value)}
-                    disabled={exercises.status === "loading"}>
+                    bind:value={
+                        () => filters.year ?? defaultYear,
+                        value => (filters.year = value === defaultYear ? undefined : value)
+                    }
+                    disabled={$exercises.status === "loading"}>
                     {#each years as option (option)}
                         <option value={option}>{option}</option>
                     {/each}
                 </select>
-                {#if exercises.status === "error"}
+                {#if $exercises.status === "error"}
                     <p class="fr-error-text">Le catalogue des exercices est indisponible.</p>
                     <button class="fr-link fr-text--sm" type="button" onclick={loadExercises}>Réessayer</button>
                 {/if}
@@ -214,7 +147,7 @@
                 {criteria}
                 {apeIsValid}
                 searchPromise={criteriaKey === initialCriteriaKey ? searchPromise : undefined}
-                bind:programs />
+                bind:programs={filters.programs} />
             <div class="fr-input-group fr-mb-0">
                 <label class="fr-label" for="territory-search-ape">Code APE</label>
                 <input
@@ -222,7 +155,7 @@
                     class="fr-input"
                     type="text"
                     placeholder="Ex. 93.12Z"
-                    bind:value={apeCode} />
+                    bind:value={filters.apeCode} />
             </div>
         </div>
         {#if filterError}
@@ -230,9 +163,9 @@
         {/if}
         <hr class="fr-mt-3w fr-pb-2w" />
         <div class="amount-filters">
-            <TerritoryAmountRange bind:minimum bind:maximum />
+            <TerritoryAmountRange bind:minimum={filters.minPaidCents} bind:maximum={filters.maxPaidCents} />
             <div class="fr-checkbox-group">
-                <input id="territory-search-exclude-closed" type="checkbox" bind:checked={excludeClosed} />
+                <input id="territory-search-exclude-closed" type="checkbox" bind:checked={filters.excludeClosed} />
                 <label class="fr-label" for="territory-search-exclude-closed">
                     Ne pas afficher les établissements fermés
                 </label>

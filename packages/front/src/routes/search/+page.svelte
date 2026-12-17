@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { goto } from "$app/navigation";
     import TerritorySearchController from "./TerritorySearch.controller";
     import AssociationSearchForm from "$lib/components/AssociationSearchForm/AssociationSearchForm.svelte";
     import SearchTabs from "$lib/components/SearchTabs/SearchTabs.svelte";
@@ -7,7 +6,6 @@
     import TerritoryEstablishmentResult from "$lib/components/TerritoryEstablishmentResult/TerritoryEstablishmentResult.svelte";
     import TerritorySearchForm from "$lib/components/TerritorySearchForm/TerritorySearchForm.svelte";
     import ErrorAlert from "$lib/components/ErrorAlert.svelte";
-    import { getAssociationSearchUrl } from "$lib/resources/associations/association.helper";
     import Pagination from "$lib/dsfr/Pagination.svelte";
     import Store from "$lib/core/Store";
     import HttpError from "$lib/errors/HttpError";
@@ -37,7 +35,7 @@
 
     async function shareSearch(url: string) {
         try {
-            await ctrl.copySearchUrl(new URL(url, window.location.origin).href);
+            await ctrl.copySearchUrl(url);
             shareStatus = "copied";
         } catch {
             shareStatus = "error";
@@ -52,9 +50,7 @@
     {#key selectedTab}
         <SearchTabs selected={selectedTab}>
             {#snippet association()}
-                <AssociationSearchForm
-                    onSubmit={(value, location, nameOnly) =>
-                        goto(getAssociationSearchUrl(value, location, nameOnly))} />
+                <AssociationSearchForm onSubmit={TerritorySearchController.onAssociationSubmit} />
 
                 <div class="fr-mt-6w">
                     <p class="fr-text--bold">Pour faciliter l’affichage des résultats :</p>
@@ -71,7 +67,7 @@
                         {active}
                         initialParams={params}
                         searchPromise={ctrl.searchPromise}
-                        onSubmit={newParams => ctrl.onSubmit(newParams)} />
+                        onSubmit={TerritorySearchController.onTerritorySubmit} />
                 {/key}
 
                 {#await ctrl.searchPromise}

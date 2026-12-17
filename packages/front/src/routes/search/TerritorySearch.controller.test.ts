@@ -28,9 +28,13 @@ describe("TerritorySearchController", () => {
         },
     );
 
+    it("keeps the location and name option on an association search", () => {
+        TerritorySearchController.onAssociationSubmit("tennis", "75", true);
+        expect(goto).toHaveBeenCalledWith("/search/tennis?location=75&nameOnly=true");
+    });
+
     it("resets the page when submitting new filters", () => {
-        const ctrl = new TerritorySearchController(PARAMS);
-        ctrl.onSubmit({ ...PARAMS, departmentCodes: ["73"], page: 3 });
+        TerritorySearchController.onTerritorySubmit({ ...PARAMS, departmentCodes: ["73"], page: 3 });
         expect(goto).toHaveBeenCalledWith("/search?departmentCodes=73&keyword=tennis&programs=163");
     });
 });
