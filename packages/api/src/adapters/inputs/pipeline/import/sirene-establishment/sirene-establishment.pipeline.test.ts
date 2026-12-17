@@ -64,6 +64,7 @@ describe("SireneEstablishmentPipeline", () => {
         updateAssociationSearch: SireneEstablishmentPipeline["updateAssociationSearch"];
     };
 
+    const updateMetadata = { execute: jest.fn() };
     const pipeline = new SireneEstablishmentPipeline(
         parser,
         establishmentPort,
@@ -71,6 +72,7 @@ describe("SireneEstablishmentPipeline", () => {
         searchPort,
         dataLog,
         geoPort,
+        updateMetadata,
     ) as unknown as PipelineWithPrivates;
 
     describe("run", () => {
@@ -93,8 +95,15 @@ describe("SireneEstablishmentPipeline", () => {
         it("filters establishments with existing association sirens", async () => {
             sireneUniteLegale.filterExistingSirens.mockResolvedValue([SIRENE_ESTABLISHMENT_DTO.siren]);
             await pipeline.run("file.parquet");
-            expect(establishmentPort.upsertMany).toHaveBeenNthCalledWith(1, [SIRENE_ESTABLISHMENT_DTO]);
-            expect(establishmentPort.upsertMany).toHaveBeenNthCalledWith(2, [SECONDARY_ESTABLISHMENT]);
+            expect(establishmentPort.upsertMany.mock.calls.flat()).toEqual([
+                [SIRENE_ESTABLISHMENT_DTO],
+                [SECONDARY_ESTABLISHMENT],
+            ]);
+        });
+
+        it("updates territory search for secondary establishments", async () => {
+            await pipeline.run("file.parquet");
+            expect(updateMetadata.execute).toHaveBeenCalledWith({ sirets: [SECONDARY_ESTABLISHMENT.siret] });
         });
 
         it("filters establishments older than previous import edition date", async () => {
@@ -107,8 +116,7 @@ describe("SireneEstablishmentPipeline", () => {
 
         it("maps only head office addresses", async () => {
             await pipeline.run("file.parquet");
-            expect(spyToAssociationSearch).toHaveBeenCalledTimes(1);
-            expect(spyToAssociationSearch).toHaveBeenCalledWith(SIRENE_ESTABLISHMENT_DTO);
+            expect(spyToAssociationSearch.mock.calls).toEqual([[SIRENE_ESTABLISHMENT_DTO]]);
         });
 
         it("keeps the mian office address across batches and includes sirens without a main office", async () => {

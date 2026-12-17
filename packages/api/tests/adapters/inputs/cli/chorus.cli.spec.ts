@@ -1,5 +1,6 @@
 import ChorusCli from "../../../../src/adapters/inputs/cli/chorus.cli";
 import path from "path";
+import exercisesAdapter from "../../../../src/adapters/outputs/db/establishment-search/establishment-search-exercises.adapter";
 import chorusAdapter from "../../../../src/adapters/outputs/db/providers/chorus/chorus.adapter";
 import paymentFlatAdapter from "../../../../src/adapters/outputs/db/payment-flat/payment-flat.adapter";
 import uniteLegaleEntrepriseAdapter from "../../../../src/adapters/outputs/db/unite-legale-entreprise/unite-legale-entreprise.adapter";
@@ -13,10 +14,11 @@ import dataLogAdapter from "../../../../src/adapters/outputs/db/data-log/data-lo
 import { toArray } from "../../../__helpers__/ayncIterableHelper";
 import { PROGRAMS } from "../../outputs/db/__fixtures__/state-budget-program.fixtures";
 import chorusPipeline from "../../../../src/adapters/inputs/pipeline/import/chorus/chorus.pipeline";
+import rebuildEstablishmentSearch from "../../../../src/usecases/search/rebuild-establishment-search";
 import updateFlatByExercise from "../../../../src/modules/providers/chorus/use-cases/update-flat-by-exercise";
+import { seedChorusBeneficiary } from "../../../__helpers__/chorusHelper";
 import DEFAULT_ASSOCIATION from "../../../__fixtures__/association.fixture";
 import db from "../../../../src/shared/MongoConnection";
-import { ASSOCIATION_SEARCH_DBOS } from "../../../../src/adapters/outputs/db/association-search/__fixtures__/association-search.fixture";
 import chorusUpload from "../../../../src/adapters/inputs/pipeline/upload/chorus/chorus.upload";
 import DownloadFile from "../../../../src/usecases/download-file";
 import { providersS3Adapter } from "../../../../src/adapters/outputs/s3/s3.adapter";
@@ -40,19 +42,23 @@ describe("ChorusCli", () => {
             providersS3Adapter,
             chorusPipeline,
             updateFlatByExercise,
+            rebuildEstablishmentSearch,
         );
 
         await Promise.all([
             stateBudgetProgramAdapter.replace(PROGRAMS),
-            // make siren 100000000 belong to asso
-            db.collection("association-search").insertOne({
-                ...ASSOCIATION_SEARCH_DBOS[0],
-                siren: DEFAULT_ASSOCIATION.siren,
-                rna: DEFAULT_ASSOCIATION.rna,
-            }),
+            seedChorusBeneficiary(),
             // make siren 30000000 belong to an entreprise
             uniteLegaleEntrepriseAdapter.insertMany([{ siren: new Siren("300000000") }]),
         ]);
+    });
+
+    it("rebuilds territory search from stored Chorus payments", async () => {
+        await chorusAdapter.upsertMany([CHORUS_DBOS[0]]);
+
+        await controller.rebuildTerritorySearch("2023");
+
+        expect(await exercisesAdapter.find(2023)).toMatchObject({ status: "ready" });
     });
 
     describe("_parse()", () => {
@@ -68,6 +74,18 @@ describe("ChorusCli", () => {
                         categorie_juridique: [{ value: "random categorie juridique" }],
                     } as AssociationWithProviderValues);
             });
+        });
+
+        it("includes new programs when importing the same exercise again", async () => {
+            await controller.parse(FILE_PATH, EXPORT_DATE);
+            await chorusAdapter.upsertMany([{ ...CHORUS_DBOS[0], exercice: 2024 }]);
+
+            await controller.parse(FILE_PATH, EXPORT_DATE);
+
+            const programs = await db
+                .collection("establishment-search")
+                .distinct("statePrograms.code", { year: 2024, siret: DEFAULT_ASSOCIATION.siret });
+            expect(programs.sort()).toEqual(["101", "1111"]);
         });
 
         it("should save association but not companies' payments", async () => {

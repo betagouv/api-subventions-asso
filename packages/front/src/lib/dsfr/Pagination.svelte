@@ -4,12 +4,14 @@
     interface Props {
         totalPages: number;
         currentPage: Store<number>;
+        hrefForPage?: (page: number) => string;
         onchange?: (page: number) => void;
     }
 
-    let { totalPages, currentPage, onchange = () => {} }: Props = $props();
+    let { totalPages, currentPage, hrefForPage, onchange = () => {} }: Props = $props();
 
     const changePage = (page: number) => {
+        if (hrefForPage) return;
         if (page < 1 || page > totalPages) return;
         currentPage.set(page);
         onchange(page);
@@ -19,9 +21,7 @@
         return Array.from({ length: b - a + 1 }, (_, index) => index + a);
     }
 
-    let visibleLinks: (number | null)[] = $state([]);
-
-    currentPage.subscribe(currentPage => (visibleLinks = definePages(currentPage)));
+    const visibleLinks = $derived(definePages($currentPage));
 
     function definePages(currentPage: number) {
         const maxVisiblePages = 10;
@@ -69,7 +69,7 @@
             <li>
                 <a
                     class="fr-pagination__link fr-pagination__link--prev fr-pagination__link--lg-label"
-                    href="#{$currentPage}"
+                    href={hrefForPage?.($currentPage - 1) ?? `#${$currentPage}`}
                     onclick={() => changePage($currentPage - 1)}>
                     Page précédente
                 </a>
@@ -82,10 +82,8 @@
                         class="fr-pagination__link"
                         aria-current={visibleLink === $currentPage ? "page" : null}
                         title="Page {visibleLink}"
-                        href="#{visibleLink}"
-                        onclick={() => {
-                            if (visibleLink) changePage(visibleLink);
-                        }}>
+                        href={hrefForPage?.(visibleLink) ?? `#${visibleLink}`}
+                        onclick={() => changePage(visibleLink)}>
                         {visibleLink}
                     </a>
                 </li>
@@ -99,7 +97,7 @@
             <li>
                 <a
                     class="fr-pagination__link fr-pagination__link--next fr-pagination__link--lg-label"
-                    href="#{$currentPage + 1}"
+                    href={hrefForPage?.($currentPage + 1) ?? `#${$currentPage + 1}`}
                     onclick={() => changePage($currentPage + 1)}>
                     Page suivante
                 </a>

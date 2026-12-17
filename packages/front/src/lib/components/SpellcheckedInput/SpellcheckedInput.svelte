@@ -7,10 +7,18 @@
         name?: string;
         placeholder?: string;
         value?: string;
+        describedBy?: string;
         oninput?: () => void;
     };
 
-    let { id, name = "search-input", placeholder, value = $bindable(), oninput = () => {} }: Props = $props();
+    let {
+        id,
+        name = "search-input",
+        placeholder,
+        value = $bindable(),
+        describedBy,
+        oninput = () => {},
+    }: Props = $props();
 
     const controller = new SpellcheckedInputController();
     const debounceMs = 250;
@@ -22,6 +30,8 @@
     let input: HTMLInputElement;
     let checkRequestId = 0;
 
+    const spellingStatusId = $derived(`${id}-spelling-status`);
+    const popoverTitleId = $derived(`${id}-popover-title`);
     const segments = $derived(controller.splitTextForHighlighting(value, misspelledWords));
 
     onMount(() => controller.initialize());
@@ -103,7 +113,7 @@
         {placeholder}
         type="search"
         spellcheck="false"
-        aria-describedby="spelling-status"
+        aria-describedby={describedBy ? `${describedBy} ${spellingStatusId}` : spellingStatusId}
         bind:this={input}
         bind:value
         oninput={handleInput}
@@ -124,8 +134,8 @@
     </div>
 
     {#if selectedWord}
-        <div class="popover fr-p-2w fr-pr-5w" role="dialog" aria-labelledby="popover-title">
-            <p id="popover-title" class="fr-text--m fr-text--bold fr-mb-1w">
+        <div class="popover fr-p-2w fr-pr-5w" role="dialog" aria-labelledby={popoverTitleId}>
+            <p id={popoverTitleId} class="popover-title fr-text--m fr-text--bold fr-mb-1w">
                 {suggestions?.length === 1 ? "Correction proposée" : "Corrections proposées"}
             </p>
             <button
@@ -153,7 +163,7 @@
         </div>
     {/if}
 
-    <p id="spelling-status" class="fr-sr-only" aria-live="polite">
+    <p id={spellingStatusId} class="fr-sr-only" aria-live="polite">
         {#if misspelledWords.length === 1}
             1 mot semble mal orthographié
         {:else if misspelledWords.length > 1}
@@ -200,7 +210,7 @@
             background-color: var(--background-overlap-grey);
             filter: drop-shadow(var(--overlap-shadow));
 
-            #popover-title {
+            .popover-title {
                 margin-right: 0.5rem;
             }
 

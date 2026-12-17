@@ -24,6 +24,13 @@ export class AssociationSearchAdapter extends MongoAdapter<AssociationSearchDbo>
 
     collectionName = "association-search";
 
+    public findIdentitiesBySirens(sirens: string[]): Promise<AssociationSearchEntity[]> {
+        return this.collection
+            .find({ siren: { $in: sirens } }, { projection: { _id: 0, siren: 1, rna: 1, names: 1, object: 1 } })
+            .map(doc => AssociationSearchMapper.toEntity(doc))
+            .toArray();
+    }
+
     async createIndexes() {
         await this.collection.createIndex({ siren: 1, rna: 1 }, { unique: true });
         await this.collection.createIndex({ rna: 1 }); // for direct search on rna (no siren)

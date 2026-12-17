@@ -19,6 +19,9 @@ import { ImportPipeline } from "../import-pipeline";
 import { DataLogPort } from "../../../../outputs/db/data-log/data-log.port";
 import { addMonths } from "../../../../../shared/helpers/DateHelper";
 import dataLogAdapter from "../../../../outputs/db/data-log/data-log.adapter";
+import updateEstablishmentSearchMetadata, {
+    type UpdateEstablishmentSearchMetadata,
+} from "../../../../../usecases/search/update-establishment-search-metadata";
 
 export class SireneUniteLegalePipeline extends ImportPipeline {
     constructor(
@@ -28,6 +31,7 @@ export class SireneUniteLegalePipeline extends ImportPipeline {
         private searchPort: AssociationSearchPort,
         private entrepriseService: UniteLegaleEntrepriseService,
         private logPort: DataLogPort,
+        private updateMetadata: Pick<UpdateEstablishmentSearchMetadata, "execute">,
     ) {
         super();
     }
@@ -127,6 +131,7 @@ export class SireneUniteLegalePipeline extends ImportPipeline {
             this.sirenePort.upsertMany(dbos),
             this.searchPort.upsertFromSirene(dbos.map(dbo => this.mapper.toAssociationSearch(dbo))),
         ]);
+        await this.updateMetadata.execute({ sirens: dbos.map(dbo => dbo.siren) });
     }
 
     private saveEntreprises(dtos: SireneUniteLegaleDto[]): Promise<void> {
@@ -143,6 +148,7 @@ const sireneUniteLegalePipeline = new SireneUniteLegalePipeline(
     associationSearchAdapter,
     uniteLegaleEntrepriseService,
     dataLogAdapter,
+    updateEstablishmentSearchMetadata,
 );
 
 export default sireneUniteLegalePipeline;

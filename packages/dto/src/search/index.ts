@@ -3,3 +3,8 @@ export * from "./RechercheAssociationDto";
 export * from "./PaginatedRechercheAssociationDto";
 export * from "./AssociationSearchOptions";
 export * from "./SearchSort";
+export * from "./TerritorySearchLocations";
+export * from "./TerritorySearchOptions";
+export * from "./StateBudgetProgramOption";
+export * from "./TerritorySearchEstablishmentDto";
+export * from "./TerritorySearchResultDto";

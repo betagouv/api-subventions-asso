@@ -21,13 +21,14 @@ import { CheckSirenIsFromAssoUseCase } from "../../../../src/modules/association
 import chorusService from "../../../../src/modules/providers/chorus/chorus.service";
 import saveChorusEntities from "../../../../src/modules/providers/chorus/use-cases/save-dbos";
 import saveChorusFseEntities from "../../../../src/modules/providers/chorus/use-cases/save-fse-dbos";
+import exercisesAdapter from "../../../../src/adapters/outputs/db/establishment-search/establishment-search-exercises.adapter";
+import rebuildEstablishmentSearch from "../../../../src/usecases/search/rebuild-establishment-search";
 import updateFlatByExercise from "../../../../src/modules/providers/chorus/use-cases/update-flat-by-exercise";
 import { TagImportedFile } from "../../../../src/modules/s3-file/use-cases/tag-imported-file";
 import DownloadFile from "../../../../src/usecases/download-file";
-import DEFAULT_ASSOCIATION from "../../../__fixtures__/association.fixture";
+import { seedChorusBeneficiary } from "../../../__helpers__/chorusHelper";
 import db from "../../../../src/shared/MongoConnection";
 import associationSearchAdapter from "../../../../src/adapters/outputs/db/association-search/association-search.adapter";
-import { ASSOCIATION_SEARCH_DBOS } from "../../../../src/adapters/outputs/db/association-search/__fixtures__/association-search.fixture";
 
 jest.mock("../../../../src/modules/providers/api-asso/api-asso.service");
 
@@ -76,6 +77,7 @@ describe("Chorus CRON", () => {
             mockCheckIdentifierIsFromAsso,
             chorusService,
             updateFlatByExercise,
+            rebuildEstablishmentSearch,
         ),
         mockTagImportedFile,
     );
@@ -114,15 +116,16 @@ describe("Chorus CRON", () => {
     beforeEach(async () => {
         await Promise.all([
             stateBudgetProgramAdapter.replace(PROGRAMS),
-            // make siren 100000000 belong to asso
-            db.collection("association-search").insertOne({
-                ...ASSOCIATION_SEARCH_DBOS[0],
-                siren: DEFAULT_ASSOCIATION.siren,
-                rna: DEFAULT_ASSOCIATION.rna, // mandatory
-            }),
+            seedChorusBeneficiary(),
             // make siren 30000000 belong to an entreprise
             uniteLegaleEntrepriseAdapter.insertMany([{ siren: new Siren("300000000") }]),
         ]);
+    });
+
+    it("publishes the imported exercise for territory search", async () => {
+        await cron.importNewFile();
+
+        expect(await exercisesAdapter.find(2024)).toMatchObject({ status: "ready" });
     });
 
     it("imports chorus data", async () => {

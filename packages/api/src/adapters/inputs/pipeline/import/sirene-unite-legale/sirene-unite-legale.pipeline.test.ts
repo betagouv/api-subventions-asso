@@ -14,8 +14,9 @@ function createPipeline(batches: ParquetRow<SireneUniteLegaleDto>[][]) {
     const parser = { parse: jest.fn().mockImplementation(() => fakeParse(batches)) };
     const mapper = {
         toAssociationSearch: jest.fn(),
-        toDbo: jest.fn(),
+        toDbo: jest.fn(dto => dto),
     } as unknown as jest.Mocked<SireneUniteLegaleMapper>;
+    const updateMetadata = { execute: jest.fn() };
     const sirenePort = { upsertMany: jest.fn().mockResolvedValue(undefined) };
     const searchPort = { upsertFromSirene: jest.fn().mockResolvedValue(undefined) };
     const entrepriseService = { insertManyEntrepriseSiren: jest.fn().mockResolvedValue(undefined) };
@@ -27,6 +28,7 @@ function createPipeline(batches: ParquetRow<SireneUniteLegaleDto>[][]) {
 
     return {
         parser,
+        updateMetadata,
         sirenePort,
         searchPort,
         entrepriseService,
@@ -37,6 +39,7 @@ function createPipeline(batches: ParquetRow<SireneUniteLegaleDto>[][]) {
             searchPort as never,
             entrepriseService as never,
             logPort,
+            updateMetadata,
         ),
     };
 }
@@ -66,9 +69,7 @@ describe("SireneUniteLegalePipeline", () => {
                 .mockReturnValueOnce(false);
 
             await pipeline.run(FILE_PATH);
-            BATCHES[0].forEach((dto, index) => {
-                expect(mockIsImportable).toHaveBeenNthCalledWith(index + 1, dto);
-            });
+            expect(mockIsImportable.mock.calls.flat()).toEqual(BATCHES[0]);
         });
 
         it("splits associations and companies", async () => {
@@ -94,9 +95,7 @@ describe("SireneUniteLegalePipeline", () => {
             await pipeline.run(FILE_PATH);
 
             // slice the first one as defined "not importable"
-            BATCHES[0].slice(1).forEach((dto, index) => {
-                expect(mockIsAssociation).toHaveBeenNthCalledWith(index + 1, dto);
-            });
+            expect(mockIsAssociation.mock.calls.flat()).toEqual(BATCHES[0].slice(1));
         });
 
         it("saves associations", async () => {
@@ -168,6 +167,15 @@ describe("SireneUniteLegalePipeline", () => {
             await pipeline.run(FILE_PATH);
 
             expect(mockSaveEntreprises).toHaveBeenCalledWith(BATCHES[0].slice(1).slice(1, 2));
+        });
+
+        it("updates territory search by SIREN", async () => {
+            const [association] = SIRENE_UNITE_LEGALE_DTOS;
+            const { updateMetadata, pipeline } = createPipeline([[association]]);
+
+            await pipeline.run(FILE_PATH);
+
+            expect(updateMetadata.execute).toHaveBeenCalledWith({ sirens: [association.siren] });
         });
 
         it("persists every parquet batch", async () => {

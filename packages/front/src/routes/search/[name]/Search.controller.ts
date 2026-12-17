@@ -1,7 +1,8 @@
 import { goto } from "$app/navigation";
 import Store from "$lib/core/Store";
 import { returnInfinitePromise } from "$lib/helpers/promiseHelper";
-import { decodeQuerySearch, encodeQuerySearch } from "$lib/helpers/urlHelper";
+import { decodeQuerySearch } from "$lib/helpers/urlHelper";
+import { getAssociationSearchUrl } from "$lib/resources/associations/association.helper";
 import { isRna, isSiren } from "$lib/helpers/identifierHelper";
 import associationService, {
     type PaginatedAssociationSearchResult,
@@ -66,13 +67,12 @@ export default class SearchController {
     }
 
     getSearchUrl() {
-        const params = new URLSearchParams();
-        if (this.location.value) params.set("location", this.location.value);
-        if (this.selectedSort.value !== SearchSort.RELEVANCE) params.set("sort", this.selectedSort.value);
-        if (this.nameOnly.value) params.set("nameOnly", "true");
-        const query = params.toString();
-
-        return `/search/${encodeQuerySearch(this.inputSearch.value)}${query ? `?${query}` : ""}`;
+        return getAssociationSearchUrl(
+            this.inputSearch.value,
+            this.location.value,
+            this.nameOnly.value,
+            this.selectedSort.value,
+        );
     }
 
     updateNbEtabsLabel() {
