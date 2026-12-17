@@ -4,6 +4,10 @@
     import Spinner from "$lib/components/Spinner.svelte";
     import AssociationItem from "$lib/components/AssociationItem/AssociationItem.svelte";
     import AssociationSearchForm from "$lib/components/AssociationSearchForm/AssociationSearchForm.svelte";
+    import SearchTabs from "$lib/components/SearchTabs/SearchTabs.svelte";
+    import TerritorySearchForm from "$lib/components/TerritorySearchForm/TerritorySearchForm.svelte";
+    import { getTerritorySearchUrl } from "$lib/resources/territory-search/territory-search.helper";
+    import { goto } from "$app/navigation";
     import Pagination from "$lib/dsfr/Pagination.svelte";
     import Alert from "$lib/dsfr/Alert.svelte";
     import { page } from "$lib/store/kit.store";
@@ -35,84 +39,99 @@
 </script>
 
 <div class="fr-my-6v">
-    <AssociationSearchForm
-        bind:value={$inputSearch}
-        bind:location={$location}
-        bind:nameOnly={$nameOnly}
-        onSubmit={(value, location, nameOnly) => ctrl.onSubmit(value, location, nameOnly)} />
+    <SearchTabs>
+        {#snippet association()}
+            <AssociationSearchForm
+                bind:value={$inputSearch}
+                bind:location={$location}
+                bind:nameOnly={$nameOnly}
+                onSubmit={(value, location, nameOnly) => ctrl.onSubmit(value, location, nameOnly)} />
+            <div class="fr-mt-5w">
+                {@render results()}
+            </div>
+        {/snippet}
+        {#snippet territory(active)}
+            <TerritorySearchForm {active} onSubmit={params => goto(getTerritorySearchUrl(params))} />
+        {/snippet}
+    </SearchTabs>
 </div>
 
-{#await $searchPromise}
-    <div class="fr-grid-row fr-grid-row--center">
-        <div class="fr-col-12 fr-col-md-12">
-            <div class="fr-card__body">
-                <Spinner description="Recherche en cours..." />
-            </div>
-        </div>
-    </div>
-{:then}
-    {#if $isLastSearchCompany}
+{#snippet results()}
+    {#await $searchPromise}
         <div class="fr-grid-row fr-grid-row--center">
-            <div class="fr-col-8">
-                <Alert title="Il semblerait que vous cherchiez une entreprise et non une association. ">
-                    Data.Subvention ne répertorie que les données des associations.
-                </Alert>
+            <div class="fr-col-12 fr-col-md-12">
+                <div class="fr-card__body">
+                    <Spinner description="Recherche en cours..." />
+                </div>
             </div>
         </div>
-    {:else}
-        <div class="fr-mb-3w">
-            <div class="header fr-mb-2w">
-                <p class="fr-text--bold fr-mb-0">
-                    {nbResultLabel}
-                </p>
-                <div class="sort" aria-label="Tri des résultats">
-                    <span>Trier par :</span>
-                    <div class="buttons">
-                        <button
-                            class:active={$selectedSort === SearchSort.RELEVANCE}
-                            type="button"
-                            aria-pressed={$selectedSort === SearchSort.RELEVANCE}
-                            onclick={() => ctrl.selectSort(SearchSort.RELEVANCE)}>
-                            Pertinence
-                        </button>
-                        <button
-                            class:active={$selectedSort === SearchSort.ALPHABETICAL}
-                            type="button"
-                            aria-pressed={$selectedSort === SearchSort.ALPHABETICAL}
-                            onclick={() => ctrl.selectSort(SearchSort.ALPHABETICAL)}>
-                            Ordre alphabétique
-                        </button>
+    {:then}
+        {#if $isLastSearchCompany}
+            <div class="fr-grid-row fr-grid-row--center">
+                <div class="fr-col-8">
+                    <Alert title="Il semblerait que vous cherchiez une entreprise et non une association. ">
+                        Data.Subvention ne répertorie que les données des associations.
+                    </Alert>
+                </div>
+            </div>
+        {:else}
+            <div class="fr-mb-3w">
+                <div class="header fr-mb-2w">
+                    <p class="fr-text--bold fr-mb-0">
+                        {nbResultLabel}
+                    </p>
+                    <div class="sort" aria-label="Tri des résultats">
+                        <span>Trier par :</span>
+                        <div class="buttons">
+                            <button
+                                class:active={$selectedSort === SearchSort.RELEVANCE}
+                                type="button"
+                                aria-pressed={$selectedSort === SearchSort.RELEVANCE}
+                                onclick={() => ctrl.selectSort(SearchSort.RELEVANCE)}>
+                                Pertinence
+                            </button>
+                            <button
+                                class:active={$selectedSort === SearchSort.ALPHABETICAL}
+                                type="button"
+                                aria-pressed={$selectedSort === SearchSort.ALPHABETICAL}
+                                onclick={() => ctrl.selectSort(SearchSort.ALPHABETICAL)}>
+                                Ordre alphabétique
+                            </button>
+                        </div>
                     </div>
                 </div>
+                {#if $searchResults.nbPages > 1}
+                    <p class="fr-mb-2w fr-text--bold">
+                        Pour faciliter l’affichage des résultats, tapez directement le SIREN ou RNA de l’association
+                        recherchée.
+                    </p>
+                {/if}
+                {#if $duplicatesFromIdentifier}
+                    <div>
+                        <DuplicateAlert duplicates={$duplicatesFromIdentifier} />
+                    </div>
+                {/if}
             </div>
+
+            <div class="fr-grid-row fr-grid-row--gutters">
+                {#each $searchResults.results as simplifiedAsso (simplifiedAsso.siren + "-" + simplifiedAsso.rna)}
+                    <AssociationItem {simplifiedAsso} searchKey={$inputSearch} />
+                {/each}
+            </div>
+
             {#if $searchResults.nbPages > 1}
-                <p class="fr-mb-2w fr-text--bold">
-                    Pour faciliter l’affichage des résultats, tapez directement le SIREN ou RNA de l’association
-                    recherchée.
-                </p>
-            {/if}
-            {#if $duplicatesFromIdentifier}
-                <div>
-                    <DuplicateAlert duplicates={$duplicatesFromIdentifier} />
+                <div class="fr-grid-row fr-mt-5w">
+                    <div class="fr-mx-auto">
+                        <Pagination
+                            totalPages={$searchResults.nbPages}
+                            {currentPage}
+                            onchange={e => ctrl.selectPage(e)} />
+                    </div>
                 </div>
             {/if}
-        </div>
-
-        <div class="fr-grid-row fr-grid-row--gutters">
-            {#each $searchResults.results as simplifiedAsso (simplifiedAsso.siren + "-" + simplifiedAsso.rna)}
-                <AssociationItem {simplifiedAsso} searchKey={$inputSearch} />
-            {/each}
-        </div>
-
-        {#if $searchResults.nbPages > 1}
-            <div class="fr-grid-row fr-mt-5w">
-                <div class="fr-mx-auto">
-                    <Pagination totalPages={$searchResults.nbPages} {currentPage} onchange={e => ctrl.selectPage(e)} />
-                </div>
-            </div>
         {/if}
-    {/if}
-{/await}
+    {/await}
+{/snippet}
 
 <style>
     .header {

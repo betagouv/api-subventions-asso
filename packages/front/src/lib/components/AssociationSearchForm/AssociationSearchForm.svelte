@@ -88,11 +88,6 @@
 </form>
 
 <style>
-    .search {
-        padding: 2rem;
-        border: 1px solid var(--border-default-grey);
-    }
-
     .search > .fields {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.43fr) auto;

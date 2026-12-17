@@ -1,5 +1,5 @@
 import HttpError from "./HttpError";
-import { ConflictError, NotFoundError, UnauthorizedError, BadRequestError } from "./index";
+import { ConflictError, NotFoundError, UnauthorizedError, BadRequestError, ServiceUnavailableError } from "./index";
 import axios from "axios";
 
 export class ErrorsService {
@@ -9,6 +9,7 @@ export class ErrorsService {
             [401, UnauthorizedError],
             [404, NotFoundError],
             [409, ConflictError],
+            [503, ServiceUnavailableError],
         ]);
 
         if (!axios.isAxiosError(error) || !error.response) throw error;

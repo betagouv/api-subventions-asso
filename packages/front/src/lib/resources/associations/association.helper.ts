@@ -1,5 +1,6 @@
 import { isAssoCategory } from "$lib/helpers/entrepriseHelper";
-import type { Adresse } from "dto";
+import { type Adresse, SearchSort } from "dto";
+import { encodeQuerySearch } from "$lib/helpers/urlHelper";
 
 export const isAddressValid = address => {
     if (!address) return false;
@@ -53,3 +54,18 @@ export const getModification = association => {
 export const getSiegeSiret = association => association.siren + association.nic_siege;
 
 export const isAssociation = association => !!association?.rna || isAssoCategory(association?.categorie_juridique);
+
+export function getAssociationSearchUrl(
+    value: string,
+    location?: string,
+    nameOnly = false,
+    sort = SearchSort.RELEVANCE,
+) {
+    const params = new URLSearchParams();
+    if (location) params.set("location", location);
+    if (sort !== SearchSort.RELEVANCE) params.set("sort", sort);
+    if (nameOnly) params.set("nameOnly", "true");
+    const query = params.toString();
+
+    return `/search/${encodeQuerySearch(value)}${query ? `?${query}` : ""}`;
+}
