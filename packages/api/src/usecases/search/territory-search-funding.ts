@@ -1,4 +1,4 @@
-import chorusAdapter from "../../adapters/outputs/db/providers/chorus/chorus.adapter";
+import type { ChorusSiretPayment } from "../../adapters/outputs/db/providers/chorus/chorus.adapter";
 import { normalizeBudgetProgram } from "./territory-search-codes";
 
 type AnnualFunding = {
@@ -6,9 +6,9 @@ type AnnualFunding = {
     programs: Map<string | null, { paidCents: number; engagementIds: Set<string> }>;
 };
 
-export async function readAnnualChorusFunding(year: number) {
+export async function readAnnualChorusFunding(payments: AsyncIterable<ChorusSiretPayment>) {
     const fundingBySiret = new Map<string, AnnualFunding>();
-    for await (const payment of chorusAdapter.findSiretPaymentsOnExercise(year)) {
+    for await (const payment of payments) {
         if (typeof payment.montant !== "number") continue;
         const cents = Math.round(payment.montant * 100);
         if (!Number.isSafeInteger(cents)) continue;

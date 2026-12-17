@@ -7,6 +7,8 @@ import { ChorusPort } from "./chorus.port";
 import ChorusDbo from "./chorus.dbo";
 import { dboToEntity } from "./chorus.mapper";
 
+export type ChorusSiretPayment = Pick<ChorusDbo, "siret" | "montant" | "codeDomaineFonctionnel" | "ej">;
+
 export class ChorusAdapter extends MongoAdapter<ChorusDbo> implements ChorusPort {
     readonly collectionName = "chorus";
 
@@ -88,10 +90,7 @@ export class ChorusAdapter extends MongoAdapter<ChorusDbo> implements ChorusPort
 
     public findSiretPaymentsOnExercise(exercice: number) {
         const projection = { _id: 0, siret: 1, montant: 1, codeDomaineFonctionnel: 1, ej: 1 };
-        return this.collection.find<Pick<ChorusDbo, "siret" | "montant" | "codeDomaineFonctionnel" | "ej">>(
-            { exercice, siret: /^\d{14}$/ },
-            { projection },
-        );
+        return this.collection.find<ChorusSiretPayment>({ exercice, siret: /^\d{14}$/ }, { projection });
     }
 
     async createIndexes() {

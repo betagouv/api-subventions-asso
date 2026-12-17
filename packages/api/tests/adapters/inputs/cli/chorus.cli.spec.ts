@@ -14,6 +14,7 @@ import dataLogAdapter from "../../../../src/adapters/outputs/db/data-log/data-lo
 import { toArray } from "../../../__helpers__/ayncIterableHelper";
 import { PROGRAMS } from "../../outputs/db/__fixtures__/state-budget-program.fixtures";
 import chorusPipeline from "../../../../src/adapters/inputs/pipeline/import/chorus/chorus.pipeline";
+import rebuildEstablishmentSearch from "../../../../src/usecases/search/rebuild-establishment-search";
 import updateFlatByExercise from "../../../../src/modules/providers/chorus/use-cases/update-flat-by-exercise";
 import { seedChorusBeneficiary } from "../../../__helpers__/chorusHelper";
 import DEFAULT_ASSOCIATION from "../../../__fixtures__/association.fixture";
@@ -41,6 +42,7 @@ describe("ChorusCli", () => {
             providersS3Adapter,
             chorusPipeline,
             updateFlatByExercise,
+            rebuildEstablishmentSearch,
         );
 
         await Promise.all([

@@ -31,7 +31,7 @@ export class SireneUniteLegalePipeline extends ImportPipeline {
         private searchPort: AssociationSearchPort,
         private entrepriseService: UniteLegaleEntrepriseService,
         private logPort: DataLogPort,
-        private updateMetadata: UpdateEstablishmentSearchMetadata,
+        private updateMetadata: Pick<UpdateEstablishmentSearchMetadata, "execute">,
     ) {
         super();
     }

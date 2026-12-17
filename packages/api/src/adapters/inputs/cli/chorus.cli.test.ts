@@ -27,13 +27,26 @@ describe("Chorus CLI", () => {
     const mockS3 = jest.fn() as unknown as jest.Mocked<S3Port>;
     const mockChorusPipeline = { run: jest.fn() } as unknown as jest.Mocked<ChorusPipeline>;
     const mockUpdateFlatByExercise = { execute: jest.fn() } as unknown as jest.Mocked<UpdateFlatByExercise>;
+    const rebuildEstablishmentSearch = { execute: jest.fn() };
     let controller: ChorusCli;
 
     beforeEach(() => {
         mockedFs.existsSync.mockReturnValue(true);
         mockedFs.writeFileSync.mockImplementation(jest.fn());
         mockChorusPipeline.run.mockResolvedValue(IMPORT_REPORT);
-        controller = new ChorusCli(mockUploader, mockDownloader, mockS3, mockChorusPipeline, mockUpdateFlatByExercise);
+        controller = new ChorusCli(
+            mockUploader,
+            mockDownloader,
+            mockS3,
+            mockChorusPipeline,
+            mockUpdateFlatByExercise,
+            rebuildEstablishmentSearch,
+        );
+    });
+
+    it("rebuilds the requested territory search exercise", async () => {
+        await controller.rebuildTerritorySearch("2025");
+        expect(rebuildEstablishmentSearch.execute).toHaveBeenCalledWith(2025);
     });
 
     describe("_parse()", () => {

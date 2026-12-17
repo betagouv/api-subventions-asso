@@ -5,9 +5,8 @@ import saveChorusFseDbos, { SaveChorusFseDbos } from "../../../../../modules/pro
 import updateFlatByExercise, {
     UpdateFlatByExercise,
 } from "../../../../../modules/providers/chorus/use-cases/update-flat-by-exercise";
-import rebuildEstablishmentSearch, {
-    type RebuildEstablishmentSearch,
-} from "../../../../../usecases/search/rebuild-establishment-search";
+import rebuildEstablishmentSearch from "../../../../../usecases/search/rebuild-establishment-search";
+import type AsyncUseCase from "../../../../../@types/use-case/AsyncUseCase";
 import { ImportReport } from "../../../../../@types/ImportReport";
 import { ChorusMapper } from "./chorus.mapper";
 import { ChorusParser } from "./chorus.parser";
@@ -33,7 +32,7 @@ export class ChorusPipeline extends ImportPipeline {
         private checkIsAsso: CheckIdentifierIsFromAssoUseCase,
         private chorusService: ChorusService, // @TODO: make this a use case
         private updateFlatByExercise: UpdateFlatByExercise, // @TODO: make this a use case
-        private territorySearch: RebuildEstablishmentSearch,
+        private territorySearch: AsyncUseCase<number, void>,
     ) {
         super();
     }

@@ -32,6 +32,7 @@ import HeliosCli from "./adapters/inputs/cli/helios/helios.cli";
 import createHeliosCli from "./adapters/inputs/cli/helios/helios.cli.factory";
 import DepositLogCli from "./adapters/inputs/cli/scdl-deposit.cli";
 import chorusPipeline from "./adapters/inputs/pipeline/import/chorus/chorus.pipeline";
+import rebuildEstablishmentSearch from "./usecases/search/rebuild-establishment-search";
 import updateFlatByExercise from "./modules/providers/chorus/use-cases/update-flat-by-exercise";
 import rnaCli, { RnaCli } from "./adapters/inputs/cli/rna.cli";
 import OmogenCli, { createOmogenCli } from "./adapters/inputs/cli/omogen.cli";
@@ -85,6 +86,7 @@ async function main() {
                         providersS3Adapter,
                         chorusPipeline,
                         updateFlatByExercise,
+                        rebuildEstablishmentSearch,
                     ),
             },
         ],

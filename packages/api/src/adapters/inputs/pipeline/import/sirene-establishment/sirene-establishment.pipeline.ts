@@ -32,7 +32,7 @@ export class SireneEstablishmentPipeline extends ImportPipeline {
         private searchPort: AssociationSearchPort,
         private logAdapter: DataLogPort,
         private geoPort: GeoApiPort,
-        private updateMetadata: UpdateEstablishmentSearchMetadata,
+        private updateMetadata: Pick<UpdateEstablishmentSearchMetadata, "execute">,
     ) {
         super();
     }

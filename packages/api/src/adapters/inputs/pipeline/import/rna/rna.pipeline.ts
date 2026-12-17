@@ -23,7 +23,7 @@ export class RnaPipeline extends ImportPipeline {
         public rnaPort: RnaPort,
         public searchPort: AssociationSearchPort,
         public logPort: DataLogPort,
-        private updateMetadata: UpdateEstablishmentSearchMetadata,
+        private updateMetadata: Pick<UpdateEstablishmentSearchMetadata, "execute">,
     ) {
         super();
     }
