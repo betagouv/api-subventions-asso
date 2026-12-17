@@ -1,5 +1,5 @@
 import MongoAdapter from "../../MongoAdapter";
-import { GeoDbo } from "../../../../../modules/providers/geo-api/@types/geo.types";
+import { GeoDbo, GeoEntity } from "../../../../../modules/providers/geo-api/@types/geo.types";
 import { GeoApiPort } from "./geo.port";
 
 export class GeoAdapter extends MongoAdapter<GeoDbo> implements GeoApiPort {
@@ -23,6 +23,10 @@ export class GeoAdapter extends MongoAdapter<GeoDbo> implements GeoApiPort {
 
     getAllDepartmentCodes(): Promise<string[]> {
         return this.collection.distinct("departmentCode");
+    }
+
+    findAll(): Promise<GeoEntity[]> {
+        return this.collection.find<GeoEntity>({}, { projection: { _id: 0 } }).toArray();
     }
 }
 

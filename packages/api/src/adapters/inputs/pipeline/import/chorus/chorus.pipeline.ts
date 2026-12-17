@@ -5,6 +5,9 @@ import saveChorusFseDbos, { SaveChorusFseDbos } from "../../../../../modules/pro
 import updateFlatByExercise, {
     UpdateFlatByExercise,
 } from "../../../../../modules/providers/chorus/use-cases/update-flat-by-exercise";
+import rebuildEstablishmentSearch, {
+    type RebuildEstablishmentSearch,
+} from "../../../../../usecases/search/rebuild-establishment-search";
 import { ImportReport } from "../../../../../@types/ImportReport";
 import { ChorusMapper } from "./chorus.mapper";
 import { ChorusParser } from "./chorus.parser";
@@ -30,6 +33,7 @@ export class ChorusPipeline extends ImportPipeline {
         private checkIsAsso: CheckIdentifierIsFromAssoUseCase,
         private chorusService: ChorusService, // @TODO: make this a use case
         private updateFlatByExercise: UpdateFlatByExercise, // @TODO: make this a use case
+        private territorySearch: RebuildEstablishmentSearch,
     ) {
         super();
     }
@@ -80,6 +84,7 @@ export class ChorusPipeline extends ImportPipeline {
             const exercicesSet = assos.reduce((set, dbo) => set.add(dbo.exercice), new Set<number>());
             for (const exercise of exercicesSet) {
                 await this.updateFlatByExercise.execute(exercise);
+                await this.territorySearch.execute(exercise);
             }
 
             this.report.parsedCount += nationalDbos.length;
@@ -121,5 +126,6 @@ const chorusPipeline = new ChorusPipeline(
     checkIdentifierIsFromAsso,
     chorusService,
     updateFlatByExercise,
+    rebuildEstablishmentSearch,
 );
 export default chorusPipeline;

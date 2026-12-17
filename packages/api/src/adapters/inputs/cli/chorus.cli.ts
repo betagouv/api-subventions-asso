@@ -11,6 +11,7 @@ import DownloadFile from "../../../usecases/download-file";
 import { RemoveFile } from "../../../usecases/remove-file";
 import { ChorusUpload } from "../pipeline/upload/chorus/chorus.upload";
 import type { S3Port } from "../../outputs/s3/s3.port";
+import rebuildEstablishmentSearch from "../../../usecases/search/rebuild-establishment-search";
 
 @StaticImplements<CliStaticInterface>()
 export default class ChorusCli extends CliController {
@@ -63,6 +64,10 @@ export default class ChorusCli extends CliController {
         await paymentFlatChorusService.init();
         await chorusService.initFlat();
         clearInterval(ticTacInterval);
+    }
+
+    async rebuildTerritorySearch(exercise: string) {
+        await rebuildEstablishmentSearch.execute(Number(exercise));
     }
 
     // download and import latest chorus file from the s3 bucket

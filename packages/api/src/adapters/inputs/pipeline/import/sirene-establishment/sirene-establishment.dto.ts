@@ -69,14 +69,11 @@ export const SIRENE_ESTABLISHMENT_DTO_FIELDS = [
     "codeCommuneEtablissement",
     "codePaysEtrangerEtablissement",
     "libellePaysEtrangerEtablissement",
+    "activitePrincipaleEtablissement",
+    "etatAdministratifEtablissement",
 ] satisfies (keyof SireneStockEtablissementDto)[];
 
-type SireneEstablishmentDto = Omit<
-    Pick<SireneStockEtablissementDto, (typeof SIRENE_ESTABLISHMENT_DTO_FIELDS)[number]>,
-    "dateDernierTraitementEtablissement"
-> & {
-    dateDernierTraitementEtablissement: Date;
-};
+type SireneEstablishmentDto = Pick<SireneStockEtablissementDto, (typeof SIRENE_ESTABLISHMENT_DTO_FIELDS)[number]>;
 
 export type AssociationSearchFields = Pick<
     SireneEstablishmentDto,

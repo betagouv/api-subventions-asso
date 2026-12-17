@@ -12,6 +12,9 @@ import associationSearchAdapter from "../../../../outputs/db/association-search/
 import { ImportPipeline } from "../import-pipeline";
 import { ParquetParser } from "../../../parquet.parser";
 import { NoSireneImportError } from "../errors/no-sirene-import.error";
+import updateEstablishmentSearchMetadata, {
+    type UpdateEstablishmentSearchMetadata,
+} from "../../../../../usecases/search/update-establishment-search-metadata";
 
 export class RnaPipeline extends ImportPipeline {
     constructor(
@@ -20,6 +23,7 @@ export class RnaPipeline extends ImportPipeline {
         public rnaPort: RnaPort,
         public searchPort: AssociationSearchPort,
         public logPort: DataLogPort,
+        private updateMetadata: UpdateEstablishmentSearchMetadata,
     ) {
         super();
     }
@@ -74,18 +78,19 @@ export class RnaPipeline extends ImportPipeline {
                     console.log(`Writting ${dbos.length} RNA documents`);
                     try {
                         if (dbos.length > 0) {
-                            await this.searchPort.upsertFromRna(
-                                dbos
-                                    // @TODO: remove this filter if we also use siren name
-                                    .filter(dbo => dbo.titre) // in rare cases rna document can miss the titre and this would break association-search update
-                                    .map(dbo =>
-                                        this.mapper.toAssociationSearch(
-                                            dbo as Omit<RnaDbo, "titre"> & { titre: string },
-                                        ),
-                                    ),
-                            );
+                            const identities = dbos
+                                // association-search requires a title
+                                .filter((dbo): dbo is RnaDbo & { titre: string } => Boolean(dbo.titre))
+                                .map(dbo => this.mapper.toAssociationSearch(dbo));
+                            await this.searchPort.upsertFromRna(identities);
                             if (lastRnaImport) await this.rnaPort.upsertMany(dbos);
                             else await this.rnaPort.insertMany(dbos);
+                            if (identities.length) {
+                                await this.updateMetadata.execute({
+                                    sirens: identities.flatMap(identity => identity.siren ?? []),
+                                    rnas: identities.map(identity => identity.rna),
+                                });
+                            }
                             this.report.importedCount += dbos.length;
                             console.log(`Upserted ${dbos.length} new Rna documents`);
                         }
@@ -108,5 +113,6 @@ const rnaPipeline = new RnaPipeline(
     rnaAdapter,
     associationSearchAdapter,
     dataLogAdapter,
+    updateEstablishmentSearchMetadata,
 );
 export default rnaPipeline;

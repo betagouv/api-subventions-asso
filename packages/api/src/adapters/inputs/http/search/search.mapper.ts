@@ -1,4 +1,5 @@
-import { RechercheAssociationDto } from "dto";
+import type { Adresse, RechercheAssociationDto } from "dto";
+import type { Address } from "../../../../@types/Address";
 import AssociationSearchEntity from "../../../../entities/AssociationSearchEntity";
 
 export function toDto(entity: AssociationSearchEntity): RechercheAssociationDto {
@@ -7,13 +8,17 @@ export function toDto(entity: AssociationSearchEntity): RechercheAssociationDto 
         rna: entity.rna?.value ?? null,
         siretSiege: entity.mainEstablishmentSiret?.value ?? null,
         name: entity.name,
-        adresse: {
-            numero: entity.address?.number ?? null,
-            type_voie: entity.address?.type ?? null,
-            voie: entity.address?.name ?? null,
-            code_postal: entity.address?.postalCode ?? null,
-            commune: entity.address?.city ?? null,
-        },
+        adresse: toAddressDto(entity.address),
         nbEtabs: entity.nbEstabs ?? null,
+    };
+}
+
+export function toAddressDto(address?: Address): Adresse {
+    return {
+        numero: address?.number ?? null,
+        type_voie: address?.type ?? null,
+        voie: address?.name ?? null,
+        code_postal: address?.postalCode ?? null,
+        commune: address?.city ?? null,
     };
 }

@@ -17,6 +17,10 @@ import { SireneUniteLegalePort } from "../../../../outputs/db/sirene/sirene-unit
 import sireneUniteLegaleAdapter from "../../../../outputs/db/sirene/sirene-unite-legale.adapter";
 import { GeoApiPort } from "../../../../outputs/db/providers/geo-api/geo.port";
 import geoAdapter from "../../../../outputs/db/providers/geo-api/geo.adapter";
+import { getDepartmentCode, sortDepartmentCodes } from "../../../../../usecases/search/territory-search-codes";
+import updateEstablishmentSearchMetadata, {
+    type UpdateEstablishmentSearchMetadata,
+} from "../../../../../usecases/search/update-establishment-search-metadata";
 
 const SIRENE_ESTABLISHMENT_PROVIDER_ID = "sirene-establishment";
 
@@ -28,6 +32,7 @@ export class SireneEstablishmentPipeline extends ImportPipeline {
         private searchPort: AssociationSearchPort,
         private logAdapter: DataLogPort,
         private geoPort: GeoApiPort,
+        private updateMetadata: UpdateEstablishmentSearchMetadata,
     ) {
         super();
     }
@@ -74,6 +79,7 @@ export class SireneEstablishmentPipeline extends ImportPipeline {
 
                         this.extractAssociationSearchData(associationDtos, addressesByAffectedSiren);
                         this.report.importedCount += await this.establishmentPort.upsertMany(associationDtos);
+                        await this.updateMetadata.execute({ sirets: associationDtos.map(dto => dto.siret) });
 
                         callback();
                     } catch (err) {
@@ -95,7 +101,7 @@ export class SireneEstablishmentPipeline extends ImportPipeline {
     ) {
         if (addressesByAffectedSiren.size === 0) return;
 
-        const validDepartmentCodes = (await this.geoPort.getAllDepartmentCodes()).map(code => code.toUpperCase());
+        const validDepartmentCodes = sortDepartmentCodes(await this.geoPort.getAllDepartmentCodes());
         const sirens = Array.from(addressesByAffectedSiren.keys());
         const CHUNK_SIZE = 10000;
 
@@ -126,10 +132,7 @@ export class SireneEstablishmentPipeline extends ImportPipeline {
 
     // use commune codes to find department and keep postal codes for exact searches
     private getDepartmentCodes(communeCodes: string[], validDepartmentCodes: string[]): string[] {
-        const departmentCodes = communeCodes.map(communeCode => {
-            const normalizedCommuneCode = communeCode.trim().toUpperCase();
-            return validDepartmentCodes.find(code => normalizedCommuneCode.startsWith(code));
-        });
+        const departmentCodes = communeCodes.map(code => getDepartmentCode(code, validDepartmentCodes));
         return [...new Set(departmentCodes.filter((code): code is string => Boolean(code)))];
     }
 
@@ -164,5 +167,6 @@ const sireneEstablishmentPipeline = new SireneEstablishmentPipeline(
     associationSearchAdapter,
     dataLogAdapter,
     geoAdapter,
+    updateEstablishmentSearchMetadata,
 );
 export default sireneEstablishmentPipeline;

@@ -1,5 +1,6 @@
 import UseCase from "../../@types/use-case/UseCase";
 import { extractWords } from "../../shared/helpers/StringHelper";
+import { SanitizeSearchText } from "./sanitize-search-text";
 
 const STOP = new Set([
     "l",
@@ -23,4 +24,11 @@ export class SplitTextInTokens implements UseCase<string, string[]> {
     execute(input: string): string[] {
         return this.removeElision(extractWords(input)).map(word => word.toLowerCase());
     }
+}
+
+const sanitize = new SanitizeSearchText();
+const split = new SplitTextInTokens();
+
+export function tokenizeSearchText(text: string) {
+    return split.execute(sanitize.execute(text));
 }

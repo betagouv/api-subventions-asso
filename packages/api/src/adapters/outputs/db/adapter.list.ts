@@ -1,6 +1,7 @@
 import rnaSirenAdapter from "./rna-siren/rna-siren.adapter";
 import uniteLegaleEntrepriseAdapter from "./unite-legale-entreprise/unite-legale-entreprise.adapter";
 import associationSearchAdapter from "./association-search/association-search.adapter";
+import establishmentSearchAdapter from "./establishment-search/establishment-search.adapter";
 import configurationsAdapter from "./configurations/configurations.adapter";
 import logsAdapter from "./stats/logs.adapter";
 import statsAssociationsVisitAdapter from "./stats/association-visit.adapter";
@@ -55,6 +56,7 @@ export const adaptersWithIndexes = [
     rnaSirenAdapter,
     uniteLegaleEntrepriseAdapter,
     associationSearchAdapter,
+    establishmentSearchAdapter,
     paymentFlatAdapter,
     sireneUniteLegaleAdapter,
     sireneEstablishmentAdapter,

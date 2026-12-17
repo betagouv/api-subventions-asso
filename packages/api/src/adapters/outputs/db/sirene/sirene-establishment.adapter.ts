@@ -39,6 +39,10 @@ export class SireneEstablishmentAdapter
         return dbos.map(dbo => toEntity(dbo));
     }
 
+    public findBySirets(sirets: string[]): Promise<SireneEstablishmentDbo[]> {
+        return this.collection.find({ siret: { $in: sirets } }).toArray();
+    }
+
     public getComputedFields(sirens: string[]) {
         return this.collection.aggregate<{
             siren: string;
