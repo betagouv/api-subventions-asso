@@ -11,7 +11,7 @@
 
 <p>
     Pour nous contacter, vous pouvez envoyer un message à l'adresse
-    <TargetBlankLink href="mailto:{getContact()}" title="{getContact()} - nouvelle fenêtre">
+    <TargetBlankLink href="mailto:{getContact()}" title="Contactez-nous - nouvelle fenêtre">
         {getContact()}
     </TargetBlankLink>
     .
