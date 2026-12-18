@@ -43,7 +43,7 @@
             <div class="fr-search-bar" class:fr-search-bar--lg={large} id="search-bar-{id}">
                 <!-- DSFR visually hides the search bar label -->
                 <label class="fr-label" for="search-input-{id}">
-                    {label || placeholder || "Rechercher"}
+                    {label || placeholder}
                 </label>
                 <SpellcheckedInput
                     {placeholder}
