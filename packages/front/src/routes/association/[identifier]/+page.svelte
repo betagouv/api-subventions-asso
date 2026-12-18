@@ -16,7 +16,7 @@
     const controller = $derived(new AssociationController(identifier));
     const associationPromise = $derived(controller.associationPromise);
     const titles = $derived(controller.titles);
-
+    // @CLAUDE 
     let pageTitle = $state("Association");
     $effect(() => {
         pageTitle = `Association ${identifier}`;
