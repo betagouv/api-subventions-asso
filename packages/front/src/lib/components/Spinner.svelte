@@ -22,6 +22,7 @@
         width: 70px;
         animation: spinner 1.8s ease infinite;
     }
+    /* @CLAUDE: to target people sensitive to motion (vestibular disorders, migraines, etc */
     @media (prefers-reduced-motion: reduce) {
         .spinner {
             animation-duration: 6s;
