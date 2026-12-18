@@ -15,7 +15,7 @@
 
     $effect(() => {
         controller.currentStep = currentStep;
-        // RGAA 7.1 / 12.x: move focus to the new step title so that the change is announced
+        // @CLAUDE: RGAA 7.1 / 12.x: move focus to the new step title so that the change is announced
         if (currentStep !== previousStep) {
             previousStep = currentStep;
             titleElement?.focus();
