@@ -1,11 +1,13 @@
 <script>
     import Card from "$lib/dsfr/Card.svelte";
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title="Administration" />
 <div class="fr-grid-row fr-grid-row--center fr-grid-row--gutters">
     <div class="fr-col fr-col-lg-12">
         <div class="fr-grid-row fr-grid-row--left">
-            <h2>Bienvenue sur l'interface administrateur</h2>
+            <h1 class="fr-h2">Bienvenue sur l'interface administrateur</h1>
         </div>
         <div class="fr-grid-row fr-grid-row--gutters">
             <Card title="Gestion des comptes utilisateurs" url="/admin/users/list" size="6">

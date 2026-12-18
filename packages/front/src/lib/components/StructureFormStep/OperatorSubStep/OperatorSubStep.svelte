@@ -32,6 +32,7 @@
 </script>
 
 <fieldset class="fr-fieldset">
+    <legend class="fr-sr-only">Votre structure</legend>
     <div class="fr-fieldset__element">
         <Input
             id="operator-input"

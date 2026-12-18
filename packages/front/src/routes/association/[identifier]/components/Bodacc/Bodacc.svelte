@@ -19,7 +19,7 @@
 
 <div class="bodacc" bind:this={element}>
     <h2>Historique des publications</h2>
-    <Alert type="info" title="Qu’est-ce que le BODACC ?">
+    <Alert type="info" title="Qu’est-ce que le BODACC ?" role="none">
         Le Bulletin officiel des annonces civiles et commerciales (BODACC) est le journal d'annonces légales qui
         répertorie les actes enregistrés au registre du commerce et des sociétés (RCS) : créations, immatriculations,
         ventes et cessions, procédures collectives, procédures de conciliation, procédures de rétablissement

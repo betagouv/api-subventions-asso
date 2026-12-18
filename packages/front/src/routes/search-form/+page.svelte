@@ -14,8 +14,11 @@
 
         goto(`/search/${encodeQuerySearch(value)}${query ? `?${query}` : ""}`);
     }
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title="Rechercher une association" />
+<h1 class="fr-sr-only">Rechercher une association</h1>
 <div class="fr-my-6v">
     <AssociationSearchForm bind:value={searchValue} {onSubmit} />
 

@@ -32,7 +32,13 @@
         void $searchResults;
         return ctrl.updateNbEtabsLabel();
     });
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
+
+<PageTitle title="Résultats de recherche pour « {name} »" />
+<h1 class="fr-sr-only">Résultats de recherche pour « {name} »</h1>
+<!-- RGAA 7.5: announce the number of results to screen reader users -->
+<p class="fr-sr-only" role="status">{nbResultLabel}</p>
 
 <div class="fr-my-6v">
     <AssociationSearchForm
@@ -65,7 +71,7 @@
                 <p class="fr-text--bold fr-mb-0">
                     {nbResultLabel}
                 </p>
-                <div class="sort" aria-label="Tri des résultats">
+                <div class="sort" role="group" aria-label="Tri des résultats">
                     <span>Trier par :</span>
                     <div class="buttons">
                         <button

@@ -10,13 +10,21 @@
 
     const controller = $state(new StepIndicatorController(currentStep, stepsDesc));
 
+    let titleElement: HTMLHeadingElement | undefined = $state();
+    let previousStep = currentStep;
+
     $effect(() => {
         controller.currentStep = currentStep;
+        // @CLAUDE: RGAA 7.1 / 12.x: move focus to the new step title so that the change is announced
+        if (currentStep !== previousStep) {
+            previousStep = currentStep;
+            titleElement?.focus();
+        }
     });
 </script>
 
 <div class="fr-stepper">
-    <h2 class="fr-stepper__title">
+    <h2 class="fr-stepper__title" tabindex="-1" bind:this={titleElement}>
         {controller.currentStepTitle}
         <span class="fr-stepper__state">Étape {controller.currentStep} sur {controller.totalSteps}</span>
     </h2>

@@ -12,17 +12,18 @@
 
 <div class="fr-col fr-col-lg-12 fr-grid-row fr-grid-row--center">
     <table>
+        <caption class="fr-sr-only">Liste des utilisateurs</caption>
         <thead>
             <tr>
-                <th>Email</th>
-                <th>Roles</th>
-                <th>Actif</th>
-                <th>Nombre de recherches</th>
-                <th>Date dernière recherche</th>
-                <th>Date d'inscription</th>
-                <th>Lien d'activation</th>
-                <th>Date du token de reset</th>
-                <th>Action</th>
+                <th scope="col">Email</th>
+                <th scope="col">Roles</th>
+                <th scope="col">Actif</th>
+                <th scope="col">Nombre de recherches</th>
+                <th scope="col">Date dernière recherche</th>
+                <th scope="col">Date d'inscription</th>
+                <th scope="col">Lien d'activation</th>
+                <th scope="col">Date du token de reset</th>
+                <th scope="col">Action</th>
             </tr>
         </thead>
         <tbody>
@@ -63,11 +64,7 @@
                     </td>
                     {#if user.resetToken}
                         <td>
-                            <a
-                                href="/auth/reset-password/{user.resetToken}?active=true"
-                                title="Lien d'activation - nouvelle fenêtre">
-                                Lien d'activation
-                            </a>
+                            <a href="/auth/reset-password/{user.resetToken}?active=true">Lien d'activation</a>
                         </td>
                         <td>
                             {new Date(user.resetTokenDate).toLocaleString()}
@@ -81,7 +78,10 @@
                             type="tertiary"
                             icon="delete-fill"
                             ariaControls="fr-modal"
-                            onclick={() => ctrl.displayModal(user)} />
+                            title="Supprimer le compte {user.email}"
+                            onclick={() => ctrl.displayModal(user)}>
+                            <span class="fr-sr-only">Supprimer le compte {user.email}</span>
+                        </Button>
                     </td>
                 </tr>
             {/each}

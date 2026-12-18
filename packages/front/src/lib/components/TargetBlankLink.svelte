@@ -27,4 +27,5 @@
     rel="noopener noreferrer"
     {onclick}>
     {@render children?.()}
+    <span class="fr-sr-only">(nouvelle fenêtre)</span>
 </a>

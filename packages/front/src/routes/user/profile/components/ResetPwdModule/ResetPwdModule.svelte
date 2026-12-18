@@ -12,7 +12,9 @@
 <div class="fr-input-group">
     <p class="fr-label fr-mb-1w">Mot de passe</p>
     {#if $status === "success"}
-        <Alert small={true} type="success">Un e-mail de modification de mot de passe vous a été envoyé.</Alert>
+        <Alert small={true} type="success" role="status">
+            Un e-mail de modification de mot de passe vous a été envoyé.
+        </Alert>
     {:else if $status === "error"}
         <Alert small={true} type="error">
             Une erreur est survenue. Si l'erreur persiste, vous pouvez nous contacter à <a

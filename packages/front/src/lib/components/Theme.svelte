@@ -5,7 +5,7 @@
 </script>
 
 <div>
-    <dialog id="fr-theme-modal" class="fr-modal" aria-labelledby="fr-theme-modal-title" open="true">
+    <dialog id="fr-theme-modal" class="fr-modal" aria-labelledby="fr-theme-modal-title">
         <div class="fr-container fr-container--fluid fr-container-md">
             <div class="fr-grid-row fr-grid-row--center">
                 <div class="fr-col-12 fr-col-md-6 fr-col-lg-4">
@@ -18,7 +18,7 @@
                             <div id="fr-display" class="fr-form-group fr-display">
                                 <div class="fr-form-group">
                                     <fieldset class="fr-fieldset">
-                                        <legend class="fr-fieldset__legend fr-text--regular" id="-legend">
+                                        <legend class="fr-fieldset__legend fr-text--regular" id="fr-theme-legend">
                                             Choisissez un thème pour personnaliser l’apparence du site.
                                         </legend>
                                         <div class="fr-fieldset__content">

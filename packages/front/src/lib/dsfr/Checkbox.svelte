@@ -34,7 +34,11 @@
     // if hints are necessary refer to radio component
 </script>
 
-<fieldset class="fr-fieldset" {id} aria-labelledby="{id}-legend {id}-messages" class:fr-fieldset--error={errorMsg}>
+<fieldset
+    class="fr-fieldset"
+    {id}
+    aria-labelledby={label ? `${id}-legend ${id}-messages` : undefined}
+    class:fr-fieldset--error={errorMsg}>
     {#if label}
         <legend class="fr-fieldset__legend--regular fr-fieldset__legend" id="{id}-legend">
             {label}
@@ -62,7 +66,6 @@
                         {option.label}
                     {/if}
                 </label>
-                <div class="fr-messages-group" id="checkboxes-1-messages" aria-live="polite"></div>
             </div>
         </div>
     {/each}

@@ -12,15 +12,17 @@
         error = false;
         adminService.create(email).catch(() => (error = true));
     };
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title="{PAGE_ADMIN_USERS_CREATE_NAME} - Administration" />
 {#if error}
     <Alert title="L'adresse n'est pas valide ou est déjà liée à un compte utilisateur" />
 {/if}
 
-<h2>{PAGE_ADMIN_USERS_CREATE_NAME}</h2>
+<h1 class="fr-h2">{PAGE_ADMIN_USERS_CREATE_NAME}</h1>
 <div class="input-layout">
-    <Input label="Email" bind:value={email} />
+    <Input label="Email" type="email" bind:value={email} />
 </div>
 <Button onclick={createUser}>Envoyer</Button>
 

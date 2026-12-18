@@ -14,16 +14,18 @@
 
     const ctrl = new AdminUserAccountListController();
     const { users, domainError, newDomain } = ctrl;
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title="{PAGE_ADMIN_USERS_ACCOUNT_NAME} - Administration" />
 {#await ctrl.promises}
     <Spinner description="Chargement des utilisateurs en cours ..." />
 {:then}
-    <h2 class="fr-h2 fr-mb-6w">{PAGE_ADMIN_USERS_ACCOUNT_NAME}</h2>
+    <h1 class="fr-h2 fr-mb-6w">{PAGE_ADMIN_USERS_ACCOUNT_NAME}</h1>
     <div class="fr-grid-row fr-mb-6w">
         <div class="fr-col-md-12">
             {#if $domainError === false}
-                <Alert title="Domaine ajouté !" type="success" />
+                <Alert title="Domaine ajouté !" type="success" role="status" />
             {:else if $domainError === true}
                 <Alert title="L'ajout du nom de domaine a échoué" />
             {/if}

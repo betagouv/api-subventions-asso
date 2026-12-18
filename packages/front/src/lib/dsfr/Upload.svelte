@@ -47,6 +47,7 @@
         class="fr-upload"
         {disabled}
         aria-describedby="{id}-messages"
+        aria-invalid={error ? "true" : undefined}
         {multiple}
         type="file"
         {id}

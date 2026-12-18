@@ -18,8 +18,10 @@
         controller.onMount(saveAlertElement, modalCtrlButton);
         controller.init();
     });
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title="Mon compte" />
 <div class="fr-grid-row">
     <div class=" fr-col-offset-2 fr-col-8">
         <h1 class="fr-h2">Bienvenue sur votre compte</h1>
@@ -46,7 +48,9 @@
                             cette page.
                         </Alert>
                     {:else if $saveStatus === "saved"}
-                        <Alert type="success" small={true}>Vos modifications ont bien été enregistrées.</Alert>
+                        <Alert type="success" small={true} role="status">
+                            Vos modifications ont bien été enregistrées.
+                        </Alert>
                     {:else if $saveStatus === "error"}
                         <Alert type="error" small={true}>
                             Une erreur est survenue lors de l'enregistrement de vos données.
@@ -55,6 +59,7 @@
                 </div>
                 {#if $user}
                     <fieldset class="fr-fieldset fr-mt-6w">
+                        <legend class="fr-sr-only">Vos informations personnelles</legend>
                         <SignupModule
                             bind:user={$user!}
                             onchange={() => controller.onChange()}
@@ -64,6 +69,7 @@
                     <div class="separator fr-mb-6w fr-mt-4w"></div>
 
                     <fieldset class="fr-fieldset">
+                        <legend class="fr-sr-only">Votre type d'administration</legend>
                         <div
                             class="fr-fieldset__element fr-fieldset__element--inline fr-fieldset__element--inline-grow">
                             <Select

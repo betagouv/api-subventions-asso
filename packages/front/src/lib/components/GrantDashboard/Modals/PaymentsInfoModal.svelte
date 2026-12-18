@@ -15,17 +15,18 @@
     const tableId = "payments-modal";
 </script>
 
+<h1 id="fr-modal-title" class="fr-sr-only">Détail des versements</h1>
 {#if $data.payments}
-    <Table id={tableId}>
+    <Table id={tableId} srTitle="Détail des versements">
         {#snippet headers()}
             {#if children}{@render children()}{:else}
                 {#each headerLabels as header (header)}
-                    <th>{header}</th>
+                    <th scope="col">{header}</th>
                 {/each}
             {/if}
         {/snippet}
         {#each $data.payments as payment, index (index)}
-            <TableRow id={tableId} {index} title="Détail des versements" hideTitle={true}>
+            <TableRow id={tableId} {index}>
                 <td class="primary">{valueOrHyphen(numberToEuro(payment.montant))}</td>
                 <td>{valueOrHyphen(payment.action)}</td>
                 <td>{valueOrHyphen(payment.activite)}</td>

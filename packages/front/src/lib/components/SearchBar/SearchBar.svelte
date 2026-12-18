@@ -41,11 +41,10 @@
                 handleSubmit();
             }}>
             <div class="fr-search-bar" class:fr-search-bar--lg={large} id="search-bar-{id}">
-                {#if label}
-                    <label class="fr-label" for="search-input-{id}">
-                        {label}
-                    </label>
-                {/if}
+                <!-- DSFR visually hides the search bar label -->
+                <label class="fr-label" for="search-input-{id}">
+                    {label || placeholder}
+                </label>
                 <SpellcheckedInput
                     {placeholder}
                     id="search-input-{id}"

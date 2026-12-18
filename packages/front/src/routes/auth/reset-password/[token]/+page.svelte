@@ -21,16 +21,20 @@
     const isSubmitActive = $derived(ctrl.isSubmitActive);
     const validationTokenStore = $derived(ctrl.validationTokenStore);
     const title = $derived(ctrl.title);
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle {title} />
 <div class="fr-mb-8w">
     <div class="fr-grid-row fr-grid-row--center fr-grid-row--gutters">
         <div class="fr-col fr-col-lg-8">
             {#if $validationTokenStore === "waiting"}
+                <h1 class="fr-sr-only">{title}</h1>
                 <div class="fr-mb-5w fr-mt-n4w">
                     <Spinner />
                 </div>
             {:else if $validationTokenStore === "invalid"}
+                <h1 class="fr-sr-only">{title}</h1>
                 <PasswordErrorAlert error={ctrl.error} />
             {:else}
                 <h1>{title}</h1>
@@ -53,6 +57,7 @@
                         ctrl.onSubmit();
                     }}>
                     <DefinePassword
+                        passwordRulesId="password-format-rules"
                         onerror={() => ctrl.disableSubmit()}
                         onvalid={() => ctrl.enableSubmit()}
                         bind:values={$values} />

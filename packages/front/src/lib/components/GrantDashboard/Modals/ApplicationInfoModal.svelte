@@ -29,7 +29,8 @@
 </script>
 
 <section>
-    <h4 class="fr-icon-arrow-right-line">Informations collectées</h4>
+    <h1 id="fr-modal-title" class="fr-sr-only">Détail de la demande de subvention</h1>
+    <h2 class="section-title fr-h4 fr-icon-arrow-right-line">Informations collectées</h2>
     <p class="fr-text--lead">
         {#if $modalData.application.montantAccorde}
             <span class="fr-text--bold">{numberToEuro($modalData.application.montantAccorde)}</span>
@@ -65,10 +66,10 @@
     {:then details}
         {#if details?.actions?.length}
             <section>
-                <h4 class="fr-icon-arrow-right-line">Actions de la subvention</h4>
+                <h2 class="section-title fr-h4 fr-icon-arrow-right-line">Actions de la subvention</h2>
                 {#each details.actions as action (action.intitule)}
                     <div>
-                        <h5>{action.intitule}</h5>
+                        <h3 class="fr-h5">{action.intitule}</h3>
                         <p>{action.description}</p>
                     </div>
                 {/each}
@@ -78,7 +79,7 @@
 {/if}
 
 <style>
-    section h4 {
+    section .section-title {
         color: var(--text-active-blue-france);
         margin-bottom: 1.33em;
     }
@@ -91,8 +92,7 @@
         margin-bottom: 0;
     }
 
-    section
-        h4:is(:global([class*=" fr-fi-"], h4[class*=" fr-icon-"], h4[class^="fr-fi-"], h4[class^="fr-icon-"]))::before {
+    section .section-title::before {
         margin-right: 0.5rem;
     }
 </style>

@@ -24,7 +24,7 @@
             <b>RNA</b>
             : {valueOrNotFound(simplifiedAsso.rna)}
         </p>
-        <span class="circle-separator text-center fr-px-1v">●</span>
+        <span class="circle-separator text-center fr-px-1v" aria-hidden="true">●</span>
         <p>
             <b>SIREN</b>
             : {valueOrNotFound(simplifiedAsso.siren)}
@@ -34,7 +34,7 @@
         <!-- if history was created before we saved the address, do not display -->
         {#if simplifiedAsso.adresse}
             <div>
-                <span class="icon-address fr-mr-1w fr-icon-map-pin-2-line"></span>
+                <span class="icon-address fr-mr-1w fr-icon-map-pin-2-line" aria-hidden="true"></span>
             </div>
             <div class="ellipsis">
                 <span class="fr-text--bold ellipsis">{ctrl.street}</span>

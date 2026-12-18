@@ -3,8 +3,10 @@
     import TargetBlankLink from "$lib/components/TargetBlankLink.svelte";
 
     const { getName, getContact } = getContext("app");
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title="Mentions légales" />
 <h1>Mentions légales</h1>
 
 <h2>Éditeur de la Plateforme</h2>

@@ -18,7 +18,7 @@
     <h1 class="text-center fr-mb-10v">Finalisez votre dépôt de données au format SCDL</h1>
 
     {#if currentView !== "siretView" && currentView !== "confirmDataAdd"}
-        <h3 class="fr-text--lead">{subTitle}</h3>
+        <h2 class="fr-text--lead">{subTitle}</h2>
     {/if}
 
     <div class="fr-text">
@@ -35,9 +35,11 @@
         <p>
             <strong class="fr-text--lg">Fichier déposé :</strong>
             <br />
-            📅 Le {formattedDate}
+            <span aria-hidden="true">📅</span>
+            Le {formattedDate}
             <br />
-            📄 Fichier déposé :
+            <span aria-hidden="true">📄</span>
+            Fichier déposé :
             <a
                 class="fr-link fr-link--download"
                 href="/"

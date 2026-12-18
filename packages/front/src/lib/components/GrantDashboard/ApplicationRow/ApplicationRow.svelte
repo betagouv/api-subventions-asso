@@ -26,8 +26,22 @@
         <td
             class="clickable application"
             {onclick}
-            aria-controls={openModal ? "fr-modal" : ""}
+            aria-controls={openModal ? "fr-modal" : undefined}
             data-fr-opened={openModal ? "true" : "false"}>
+            {#if i === 0 && openModal}
+                <!-- @CLAUDE: keyboard / screen reader access to the modal, visually hidden (the whole cell is clickable) -->
+                <button
+                    type="button"
+                    class="fr-sr-only"
+                    aria-controls="fr-modal"
+                    data-fr-opened="false"
+                    onclick={event => {
+                        event.stopPropagation();
+                        onclick();
+                    }}>
+                    Voir le détail de la demande de subvention
+                </button>
+            {/if}
             {#if cell.badge}
                 {#if notypecheck(cell.badge).status}
                     <StatusLabel status={notypecheck(cell.badge).status} />

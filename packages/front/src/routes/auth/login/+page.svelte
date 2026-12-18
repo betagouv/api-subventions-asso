@@ -28,8 +28,10 @@
         controller.email = email;
         controller.password = password;
     });
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title="Connexion" />
 <h1 class="fr-mb-6w fr-h2">
     {controller.pageTitle}
 </h1>
@@ -86,6 +88,7 @@
             <div class="fr-fieldset__element fr-mt-2v">
                 <PasswordInput
                     label="Mot de passe"
+                    autocomplete="current-password"
                     bind:value={password}
                     forgetPasswordUrl={controller.forgetPasswordUrl} />
             </div>

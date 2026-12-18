@@ -26,11 +26,22 @@
     const { currentStep, data, isStepBlocked, context } = controller;
 
     const SvelteComponent_1 = $derived($currentStep.step.component);
+
+    let titleElement: HTMLHeadingElement | undefined = $state();
+    let previousStepIndex = $currentStep.index;
+
+    $effect(() => {
+        // RGAA 7.1 / 12.x: move focus to the new step title so that the change is announced
+        if ($currentStep.index !== previousStepIndex) {
+            previousStepIndex = $currentStep.index;
+            titleElement?.focus();
+        }
+    });
 </script>
 
 <div class="fr-grid-row">
     <div class="fr-stepper">
-        <h2 class="fr-stepper__title">
+        <h2 class="fr-stepper__title" tabindex="-1" bind:this={titleElement}>
             {$currentStep.step.name}
             {#if steps.length > 1}
                 <span class="fr-stepper__state">Étape {$currentStep.positionLabel} sur {steps.length}</span>

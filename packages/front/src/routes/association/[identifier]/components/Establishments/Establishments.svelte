@@ -24,6 +24,10 @@
                     disableIfEmpty={false} />
             </div>
         </div>
+        <p class="fr-sr-only" role="status">
+            {$visibleEstablishments.length}
+            {$visibleEstablishments.length > 1 ? "établissements affichés" : "établissement affiché"}
+        </p>
         <div class="fr-grid-row fr-grid-row--gutters">
             {#each $visibleEstablishments as establishment (establishment.siret)}
                 {#key establishment}

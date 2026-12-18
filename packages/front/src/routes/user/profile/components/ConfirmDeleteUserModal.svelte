@@ -11,7 +11,9 @@
 </script>
 
 <ModalContent title="Souhaitez-vous vraiment supprimer votre compte ?">
-    <Alert>Cette action est définitive, pour réutiliser Data.Subvention, vous devrez créer un nouveau compte.</Alert>
+    <Alert role="none">
+        Cette action est définitive, pour réutiliser Data.Subvention, vous devrez créer un nouveau compte.
+    </Alert>
 </ModalContent>
 <ModalFooter
     disableConfirm={temporyDisabled}

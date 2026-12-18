@@ -124,7 +124,7 @@
     <!-- <div class="fr-header__menu critical-error" id="critical-error" aria-labelledby="header__menu__button">
         <div class="fr-container">
             <div>
-                ⚠️ ProConnect indisponible – La connexion à Data.Subvention via ProConnect est actuellement impossible.
+                <span aria-hidden="true">⚠️</span> ProConnect indisponible – La connexion à Data.Subvention via ProConnect est actuellement impossible.
                 Notre équipe technique est entièrement mobilisée pour rétablir le service dans les plus brefs délais.
                 Merci de votre compréhension.
             </div>

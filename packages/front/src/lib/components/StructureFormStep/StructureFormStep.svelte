@@ -50,6 +50,7 @@
 {/if}
 
 <fieldset class="fr-fieldset">
+    <legend class="fr-sr-only">Votre poste</legend>
     <div class="fr-fieldset__element">
         <Input
             id="service-input"
@@ -99,7 +100,6 @@
                 id="registrationSrcEmail-input"
                 type="email"
                 label="Pouvez-vous nous indiquer son email ?"
-                autocomplete="email"
                 bind:value={values.registrationSrcEmail}
                 errorMsg={$errors.registrationSrcEmail}
                 error={$errors.registrationSrcEmail}

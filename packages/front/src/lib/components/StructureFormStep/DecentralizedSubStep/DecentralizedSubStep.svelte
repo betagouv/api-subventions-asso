@@ -46,6 +46,7 @@
     onchange={detail => chooseLevel(detail as Option<AdminTerritorialLevel>)} />
 
 <fieldset class="fr-fieldset">
+    <legend class="fr-sr-only">Votre structure</legend>
     {#if values.decentralizedLevel === AdminTerritorialLevel.DEPARTMENTAL}
         <div class="fr-fieldset__element fr-mb-4v">
             <AutocompleteSelect

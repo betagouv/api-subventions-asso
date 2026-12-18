@@ -46,6 +46,7 @@
     onchange={() => notifyChange()} />
 
 <fieldset class="fr-fieldset">
+    <legend class="fr-sr-only">Votre structure</legend>
     <div class="fr-fieldset__element fr-mt-4v">
         <Input
             id="territorialStructure"

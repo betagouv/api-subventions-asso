@@ -10,7 +10,7 @@
 </script>
 
 <div class="tabs-etab">
-    <Tabs {titles}>
+    <Tabs {titles} label="Informations sur l'établissement">
         {#snippet tabContent()}
             {#each titles as _title, index (_title)}
                 <TabContent selected={index === 0} {index}>

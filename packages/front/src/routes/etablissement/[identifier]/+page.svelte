@@ -15,8 +15,23 @@
     const controller = $derived(new EstablishmentController(id));
     const promises = $derived(controller.promises);
     const titles = $derived(controller.titles);
+
+    let pageTitle = $state("Établissement");
+    $effect(() => {
+        pageTitle = `Établissement ${id}`;
+        promises
+            .then(result => {
+                const asso = (result as { association?: { denomination_rna?: string; denomination_siren?: string } })
+                    ?.association;
+                const name = asso?.denomination_rna || asso?.denomination_siren;
+                if (name) pageTitle = `Établissement ${id} - ${name}`;
+            })
+            .catch(() => (pageTitle = `Erreur - Établissement ${id}`));
+    });
+    import PageTitle from "$lib/components/PageTitle.svelte";
 </script>
 
+<PageTitle title={pageTitle} />
 {#await promises}
     <FullPageSpinner description="Chargement de l'établissement {id} en cours ..." />
 {:then result}
