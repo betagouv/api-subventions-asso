@@ -40,7 +40,7 @@
         <div class="fr-cell--sort">
             <span class="fr-cell__title">{header.name}</span>
             {#if header.tooltip}
-                <!-- focusable so that the DSFR tooltip is reachable with the keyboard -->
+                <!-- @CLAUDE: focusable so that the DSFR tooltip is reachable with the keyboard -->
                 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
                 <span
                     tabindex="0"
