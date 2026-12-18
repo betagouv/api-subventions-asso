@@ -1,4 +1,5 @@
 <script lang="ts">
+    // @CLAUDE
     // RGAA 8.6: each page must have a relevant title.
     // Only one <title> must be rendered per page: the root layout does not define one.
     interface Props {
