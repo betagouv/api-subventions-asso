@@ -109,18 +109,12 @@ export class AssociationSearchAdapter extends MongoAdapter<AssociationSearchDbo>
      * @param {Siren} siren
      * @returns the latest name associate at the siren
      */
-    async findByIdentifier(
-        identifier: Siren | Rna,
-        location?: SearchLocation,
-    ): Promise<AssociationSearchEntity | null> {
+    async findByIdentifier(identifier: Siren | Rna, location?: SearchLocation): Promise<AssociationSearchEntity[]> {
         const query = identifier instanceof Siren ? { siren: identifier.value } : { rna: identifier.value };
-        const cursor = this.collection.find(location ? { ...query, ...this.buildLocationFilter(location) } : query);
-
-        if (!(await cursor.hasNext())) return null;
-        const dbo = await cursor.next();
-        await cursor.close();
-        if (!dbo) return null;
-        return AssociationSearchMapper.toEntity(dbo);
+        return this.collection
+            .find(location ? { ...query, ...this.buildLocationFilter(location) } : query)
+            .map(dbo => AssociationSearchMapper.toEntity(dbo))
+            .toArray();
     }
 
     public async upsertFromEstablishment(dbos: EstablishmentAssociationSearch[]) {

@@ -12,7 +12,7 @@ export interface SearchInput {
 }
 
 export class Search implements AsyncUseCase<SearchInput, AssociationSearchEntity[]> {
-    constructor(private searchPort: AssociationSearchPort) {}
+    constructor(private associationPort: AssociationSearchPort) {}
 
     async execute(args: SearchInput) {
         let results: AssociationSearchEntity[] = [];
@@ -25,11 +25,11 @@ export class Search implements AsyncUseCase<SearchInput, AssociationSearchEntity
 
         if (identifier instanceof Siren || identifier instanceof Rna) {
             // search by identifier
-            const entity = await this.searchPort.findByIdentifier(identifier, args.location);
-            if (entity) results = [entity];
+            const associations = await this.associationPort.findByIdentifier(identifier, args.location);
+            if (associations.length > 0) return associations;
         } else if (!identifier) {
             // search by name/object
-            results = await this.searchPort.findByText(args.value, {
+            results = await this.associationPort.findByText(args.value, {
                 location: args.location,
                 nameOnly: args.nameOnly,
             });
